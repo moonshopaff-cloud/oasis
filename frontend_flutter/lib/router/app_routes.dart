@@ -34,12 +34,14 @@ class AppRoutePath {
   static const settingsUsers = '/settings/users';
   static const settingsTaxes = '/settings/taxes';
   static const settingsBranding = '/settings/branding';
+  static const settingsPrivacy = '/settings/privacy';
   static const rgpdRequest = '/rgpd/requests';
   static const rgpdStatus = '/rgpd/status';
   static const adminAudit = '/admin/audit';
   static const adminLogs = '/admin/logs';
   static const adminApiKeys = '/admin/api-keys';
   static const adminReports = '/admin/reports';
+  static const adminCompliance = '/admin/compliance';
   static const adminLimits = '/admin/limits';
   static const adminMarketplace = '/admin/marketplace';
   static const adminDashboard = '/admin/dashboard';

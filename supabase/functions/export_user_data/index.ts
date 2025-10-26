@@ -1,44 +1,71 @@
-import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
 
 serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
   try {
-    // deno-lint-ignore no-explicit-any
-    const client = (req as any).supabaseClient;
-    const { data: userData, error: userErr } = await client.auth.getUser();
-    if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: "unauthorized" }), {
+    const supabaseClient = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { global: { headers: { Authorization: req.headers.get("Authorization")! } } }
+    );
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
-        headers: { "content-type": "application/json" },
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const userId = userData.user.id;
 
-    const [consents, logs, modules] = await Promise.all([
-      client.from("user_consents").select("*").eq("user_id", userId).limit(100),
-      client
-        .from("audit_log")
-        .select("*")
-        .eq("user_id", userId)
-        .order("created_at", { ascending: false })
-        .limit(500),
-      client.from("modules_installed").select("*").limit(500),
-    ]);
+    const body = req.method === "POST" ? await req.json() : {};
+    const targetUserId = body.userId || user.id;
 
-    const payload = {
-      user_id: userId,
-      exported_at: new Date().toISOString(),
-      user_consents: consents?.data ?? [],
-      audit_log: logs?.data ?? [],
-      modules_installed: modules?.data ?? [],
+    const { data: targetUser } = await supabaseClient.auth.admin.getUserById(targetUserId);
+    if (!targetUser) {
+      return new Response(JSON.stringify({ error: "User not found" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const exportData = {
+      export_date: new Date().toISOString(),
+      user: {
+        id: targetUser.user.id,
+        email: targetUser.user.email,
+        created_at: targetUser.user.created_at,
+      },
+      data: {},
     };
 
-    return new Response(JSON.stringify(payload, null, 2), {
-      headers: { "content-type": "application/json" },
+    const { data: orgRoles } = await supabaseClient
+      .from("user_roles")
+      .select("*")
+      .eq("user_id", targetUserId);
+
+    exportData.data.organizations = orgRoles;
+
+    const { data: consents } = await supabaseClient
+      .from("consents")
+      .select("*")
+      .eq("user_id", targetUserId);
+    exportData.data.consents = consents;
+
+    return new Response(JSON.stringify(exportData, null, 2), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: String(error) }), {
+    return new Response(JSON.stringify({ error: error.message }), {
       status: 500,
-      headers: { "content-type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });
