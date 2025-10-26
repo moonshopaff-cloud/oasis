@@ -6,6 +6,7 @@ import 'package:oasis/pages/admin/audit_log_page.dart';
 import 'package:oasis/pages/admin/app_logs_page.dart';
 import 'package:oasis/pages/admin/api_keys_page.dart';
 import 'package:oasis/pages/admin/limits_quota_page.dart';
+import 'package:oasis/modules/reporting/presentation/pages/admin_reports_page.dart';
 import 'package:oasis/pages/admin/admin_marketplace_page.dart';
 import 'package:oasis/pages/admin/admin_dashboard_page.dart';
 import 'package:oasis/pages/admin/admin_ia_monitor_page.dart';
@@ -73,7 +74,7 @@ import 'package:oasis/pages/profile/profile_edit_page.dart';
 import 'package:oasis/pages/profile/security_page.dart';
 import 'package:oasis/pages/profile/notifications_page.dart';
 import 'package:oasis/pages/profile/sessions_page.dart';
-import 'package:oasis/pages/profile/api_keys_page.dart';
+import 'package:oasis/pages/profile/api_keys_page.dart' as profile;
 import 'package:oasis/pages/pos/pos_dashboard.dart';
 import 'package:oasis/pages/pos/pos_cart.dart';
 import 'package:oasis/pages/pos/pos_checkout.dart';
@@ -474,6 +475,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const ApiKeysPage(),
           ),
           GoRoute(
+            path: AppRoutePath.adminReports,
+            builder: (context, state) => const AdminReportsPage(),
+          ),
+          GoRoute(
             path: AppRoutePath.adminLimits,
             builder: (context, state) => const LimitsQuotaPage(),
           ),
@@ -659,7 +664,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AppRoutePath.profileApiKeys,
-            builder: (context, state) => const ApiKeysPage(),
+            builder: (context, state) => const profile.ApiKeysPage(),
           ),
         ],
       ),
