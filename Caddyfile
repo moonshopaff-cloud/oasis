@@ -1,0 +1,96 @@
+# Oasis Caddyfile - Reverse Proxy with Automatic HTTPS
+# Replace app.oasis.tld and api.oasis.tld with your actual domains
+
+{
+  email admin@oasis.app
+  # Uncomment for staging/testing:
+  # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+# Main application frontend
+app.oasis.tld {
+  # Serve Flutter web build
+  root * /var/www/html
+  file_server
+
+  # SPA fallback - all routes go to index.html
+  try_files {path} /index.html
+
+  # Security headers
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "geolocation=(), camera=(), microphone=()"
+    # CSP is already in index.html meta tag
+  }
+
+  # Gzip compression
+  encode gzip
+
+  # Logging
+  log {
+    output file /var/log/caddy/app.log
+    format json
+  }
+}
+
+# API endpoints
+api.oasis.tld {
+  # PostgREST
+  handle /rest/* {
+    reverse_proxy rest:3000
+  }
+
+  # Auth
+  handle /auth/* {
+    reverse_proxy auth:9999
+  }
+
+  # Storage
+  handle /storage/* {
+    reverse_proxy storage:5000
+  }
+
+  # Realtime
+  handle /realtime/* {
+    reverse_proxy realtime:4000
+  }
+
+  # Edge Functions (if using)
+  handle /functions/* {
+    reverse_proxy kong:8000
+  }
+
+  # Default to Kong gateway
+  handle {
+    reverse_proxy kong:8000
+  }
+
+  # CORS headers
+  header {
+    Access-Control-Allow-Origin "*"
+    Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+    Access-Control-Allow-Headers "Authorization, Content-Type"
+  }
+
+  # Logging
+  log {
+    output file /var/log/caddy/api.log
+    format json
+  }
+}
+
+# MinIO Console (optional, for admin access)
+minio.oasis.tld {
+  reverse_proxy minio:9001
+
+  # Basic auth (change credentials!)
+  basicauth {
+    admin $2a$14$E7xPCqS...  # Use caddy hash-password to generate
+  }
+
+  log {
+    output file /var/log/caddy/minio.log
+  }
+}
