@@ -7,6 +7,8 @@ import 'package:oasis/pages/admin/app_logs_page.dart';
 import 'package:oasis/pages/admin/api_keys_page.dart';
 import 'package:oasis/pages/admin/limits_quota_page.dart';
 import 'package:oasis/modules/reporting/presentation/pages/admin_reports_page.dart';
+import 'package:oasis/modules/legal/presentation/pages/privacy_settings_page.dart';
+import 'package:oasis/modules/legal/presentation/pages/admin_compliance_page.dart';
 import 'package:oasis/pages/admin/admin_marketplace_page.dart';
 import 'package:oasis/pages/admin/admin_dashboard_page.dart';
 import 'package:oasis/pages/admin/admin_ia_monitor_page.dart';
@@ -455,6 +457,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const BrandingPdfPage(),
           ),
           GoRoute(
+            path: AppRoutePath.settingsPrivacy,
+            builder: (context, state) => const PrivacySettingsPage(),
+          ),
+          GoRoute(
             path: AppRoutePath.rgpdRequest,
             builder: (context, state) => const RgpdRequestPage(),
           ),
@@ -477,6 +483,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutePath.adminReports,
             builder: (context, state) => const AdminReportsPage(),
+          ),
+          GoRoute(
+            path: AppRoutePath.adminCompliance,
+            builder: (context, state) => const AdminCompliancePage(),
           ),
           GoRoute(
             path: AppRoutePath.adminLimits,
