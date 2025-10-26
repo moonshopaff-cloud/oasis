@@ -20,6 +20,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
 
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co https://*.stripe.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://*.stripe.com; style-src 'self' 'unsafe-inline';">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), camera=(), microphone=()">
+
   <!-- SEO Meta Tags -->
   <meta name="description" content="Oasis - Plateforme SaaS complète pour gérer votre entreprise : clients, factures, produits, reporting et plus encore.">
   <meta name="keywords" content="SaaS, ERP, CRM, facturation, gestion entreprise, tableau de bord">
