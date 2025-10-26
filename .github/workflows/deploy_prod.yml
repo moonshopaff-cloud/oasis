@@ -1,0 +1,100 @@
+name: Deploy Production (DB + Functions + Front + Pricing + Health)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Link project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          supabase link --project-ref $SUPABASE_PROJECT_REF
+
+      - name: Apply database migrations
+        run: |
+          supabase db push --no-verify
+
+      - name: Deploy functions
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          set -e
+          cd supabase/functions
+          for d in */ ; do
+            fn=$(basename "$d")
+            echo "Deploying function: $fn"
+            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_REF"
+          done
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v1.x
+
+      - name: Pricing sync (optional)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            deno run -A scripts/sync_pricing_registry.ts
+          else
+            echo "Pricing sync skipped (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY)."
+          fi
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Flutter analyze & test
+        working-directory: frontend_flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test -r compact
+
+      - name: Build frontend (web)
+        working-directory: frontend_flutter
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter build web --release
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: frontend_flutter/build/web
+
+      - name: Health checks
+        env:
+          FRONTEND_HEALTH_URL: ${{ secrets.FRONTEND_HEALTH_URL }}
+          EDGE_HEALTH_URLS: ${{ secrets.EDGE_HEALTH_URLS }}
+          AI_HEALTH_URL: ${{ secrets.AI_HEALTH_URL }}
+        run: |
+          set -e
+          [ -n "$FRONTEND_HEALTH_URL" ] && curl -fsSL --max-time 15 "$FRONTEND_HEALTH_URL" >/dev/null || (echo "Frontend health failed" && exit 1)
+          IFS=',' read -ra URLS <<< "$EDGE_HEALTH_URLS"
+          for u in "${URLS[@]}"; do
+            u_trimmed=$(echo "$u" | xargs)
+            [ -z "$u_trimmed" ] && continue
+            curl -fsSL --max-time 15 "$u_trimmed" >/dev/null || (echo "Edge health failed: $u_trimmed" && exit 1)
+          done
+          curl -fsSL --max-time 15 "$AI_HEALTH_URL" | jq -e '.ok == true' >/dev/null 2>&1 || (echo 'AI health not OK' && exit 1)

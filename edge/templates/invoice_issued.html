@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Facture émise</title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #111827; }
+      .container { max-width: 640px; margin: 0 auto; padding: 24px; }
+      h1 { color: #2563eb; }
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #2563eb;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+      .footer {
+        margin-top: 24px;
+        font-size: 12px;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Votre facture {{invoice_number}} est disponible</h1>
+      <p>Bonjour {{client_name}},</p>
+      <p>
+        Une nouvelle facture d’un montant TTC de <strong>{{amount_ttc}}</strong> vient d’être émise par
+        <strong>{{company_name}}</strong>. Elle est payable avant le <strong>{{due_date}}</strong>.
+      </p>
+      <p>
+        <a class="btn" href="{{invoice_url}}" target="_blank" rel="noopener">Consulter la facture</a>
+      </p>
+      <p>Merci pour votre confiance.</p>
+      <div class="footer">
+        Oasis • Plateforme SaaS modulaire<br />
+        Ceci est un message automatique, merci de ne pas y répondre.
+      </div>
+    </div>
+  </body>
+</html>

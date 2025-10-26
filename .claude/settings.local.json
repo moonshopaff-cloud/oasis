@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /b)",
+      "mcp__ide__getDiagnostics",
+      "Bash(mkdir -p ai_service/models ai_service/data)",
+      "Bash(flutter pub get)",
+      "Bash(supabase --version)",
+      "Bash(docker --version)",
+      "Bash(supabase status)",
+      "Bash(supabase start)",
+      "Bash(pip install -r requirements.txt)",
+      "Bash(timeout 30 bash -c 'while true; do docker ps | grep supabase_db_oasis && break || sleep 2; done')",
+      "Bash(docker logs supabase_db_oasis --tail 30)",
+      "Bash(supabase stop)",
+      "Bash(docker volume ls --filter label=com.supabase.cli.project=oasis)",
+      "Bash(docker volume rm supabase_db_oasis)",
+      "Bash(tee /dev/stderr)",
+      "Bash(supabase start --ignore-health-check)",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -f supabase/migrations/MANUAL_seed_demo_users.sql)",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -c \"SELECT id, email FROM auth.users WHERE email IN (''demo1@oasis.app'', ''demo2@oasis.app'');\")",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -c \"\\dt auth.*\")",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -c \"SELECT id, email, encrypted_password IS NOT NULL as has_pwd FROM auth.users LIMIT 5;\")",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -f create_demo_users_and_seed.sql)",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -c \"\\d auth.users\")",
+      "Bash(psql postgresql://postgres:postgres@localhost:54322/postgres -f create_demo_users_simple.sql)",
+      "Bash(python -c \"import sys; print(''\\n''.join(sys.path))\")",
+      "Bash(python -c \"import billing.license_service; print(''Import OK'')\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

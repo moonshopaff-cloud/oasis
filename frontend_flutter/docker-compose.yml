@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # ============================================================================
+  # Service IA - llama.cpp CPU-only avec modèles GGUF
+  # ============================================================================
+  ai_service:
+    build:
+      context: ./ai_service
+      dockerfile: Dockerfile
+    container_name: oasis_ai_service
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ai_service/models:/models
+      - ./ai_service/logs:/logs
+    environment:
+      - MODEL_PATH=/models/mistral-7b-instruct-v0.2.Q4_K_M.gguf
+      - EMBEDDINGS_MODEL_PATH=/models/all-MiniLM-L6-v2-q4_0.gguf
+      - HOST=0.0.0.0
+      - PORT=8080
+      - THREADS=4
+      - CONTEXT_SIZE=4096
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # Service OCR - Tesseract pour extraction de texte
+  # ============================================================================
+  ocr_service:
+    image: tesseractshadow/tesseract4re:latest
+    container_name: oasis_ocr_service
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./ocr_service:/app
+      - ./ocr_service/uploads:/uploads
+    environment:
+      - TESSDATA_PREFIX=/usr/share/tesseract-ocr/4.00/tessdata
+      - PORT=8081
+    restart: unless-stopped
+    command: python /app/server.py
+
+  # ============================================================================
+  # Supabase Local (optionnel pour développement)
+  # ============================================================================
+  postgres:
+    image: supabase/postgres:15.1.0.117
+    container_name: oasis_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  supabase_studio:
+    image: supabase/studio:latest
+    container_name: oasis_supabase_studio
+    ports:
+      - "3000:3000"
+    environment:
+      SUPABASE_URL: http://localhost:54321
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+      STUDIO_PG_META_URL: http://postgres:5432
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  # ============================================================================
+  # Redis pour cache et queues (optionnel)
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: oasis_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: oasis_network

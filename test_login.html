@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login OASIS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Test Login OASIS 2026</h1>
+    <div style="margin: 20px;">
+        <input type="email" id="email" value="admin@oasis2026.demo" placeholder="Email" style="padding: 10px; width: 300px;">
+        <br><br>
+        <input type="password" id="password" value="OasisAdmin2026" placeholder="Password" style="padding: 10px; width: 300px;">
+        <br><br>
+        <button onclick="testLogin()" style="padding: 10px 20px; font-size: 16px;">Test Login</button>
+    </div>
+    <div id="result" style="margin: 20px; padding: 20px; border: 1px solid #ccc;"></div>
+
+    <script>
+        const supabaseUrl = 'http://127.0.0.1:8000'
+        const supabaseKey = 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH'
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
+
+        async function testLogin() {
+            const email = document.getElementById('email').value
+            const password = document.getElementById('password').value
+            const resultDiv = document.getElementById('result')
+
+            resultDiv.innerHTML = '<p>Testing login...</p>'
+
+            try {
+                const response = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                })
+
+                if (response.error) {
+                    resultDiv.innerHTML = '<p style="color: red"><strong>ERROR:</strong> ' + response.error.message + '</p><pre>' + JSON.stringify(response.error, null, 2) + '</pre>'
+                } else {
+                    resultDiv.innerHTML = '<p style="color: green"><strong>SUCCESS!</strong></p><p>User ID: ' + response.data.user.id + '</p><p>Email: ' + response.data.user.email + '</p>'
+                }
+            } catch (e) {
+                resultDiv.innerHTML = '<p style="color: red"><strong>EXCEPTION:</strong> ' + e.message + '</p>'
+            }
+        }
+
+        // Test connection on load
+        window.onload = function() {
+            document.getElementById('result').innerHTML = '<p>Ready to test. Click the button to login.</p><p>Supabase URL: ' + supabaseUrl + '</p>'
+        }
+    </script>
+</body>
+</html>

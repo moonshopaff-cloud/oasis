@@ -1,0 +1,44 @@
+name: Preflight checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'main', 'master' ]
+
+jobs:
+  validate-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Check required secrets'
+        run: |
+          required=(SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY SUPABASE_ANON_KEY REGISTRY_TOKEN STRIPE_SECRET_KEY OASIS_AI_LICENSE_SECRET PG_CONN)
+          missing=()
+          for k in "${required[@]}"; do
+            if [ -z "${!k}" ]; then
+              missing+=("$k")
+            fi
+          done
+          if [ ${#missing[@]} -ne 0 ]; then
+            echo "Missing secrets: ${missing[*]}"
+            echo "Please add them to repository secrets or organization secrets."
+            exit 1
+          fi
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          OASIS_AI_LICENSE_SECRET: ${{ secrets.OASIS_AI_LICENSE_SECRET }}
+          PG_CONN: ${{ secrets.PG_CONN }}
+
+  lint:
+    runs-on: ubuntu-latest
+    needs: validate-secrets
+    steps:
+      - uses: actions/checkout@v4
+      - name: 'Run basic lint checks'
+        run: |
+          echo "Running basic checks..."
+          # Add more checks here as needed (lint, format, quick tests)
+

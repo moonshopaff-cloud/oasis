@@ -1,0 +1,42 @@
+name: CD
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'edge/**'
+      - 'frontend_flutter/**'
+      - 'supabase/migrations/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Log in to registry
+        run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login ${{ secrets.REGISTRY_HOST }} -u ${{ secrets.REGISTRY_USER }} --password-stdin
+      - name: Build Edge image
+        run: docker build -f infrastructure/docker/edge.Dockerfile -t ${{ secrets.REGISTRY_HOST }}/oasis-edge:${{ github.sha }} .
+      - name: Build Frontend image
+        run: docker build -f infrastructure/docker/frontend.Dockerfile -t ${{ secrets.REGISTRY_HOST }}/oasis-frontend:${{ github.sha }} .
+      - name: Push images
+        run: |
+          docker push ${{ secrets.REGISTRY_HOST }}/oasis-edge:${{ github.sha }}
+          docker push ${{ secrets.REGISTRY_HOST }}/oasis-frontend:${{ github.sha }}
+      - name: Run migrations
+        run: supabase migration up --env-file .env.production --project-dir supabase
+      - name: Deploy Edge Functions
+        run: supabase functions deploy --project-dir edge/functions
+      - name: Notify success
+        uses: slackapi/slack-github-action@v1.27.0
+        with:
+          payload: |
+            {
+              "text": "Oasis deployment ${{ github.sha }} terminé avec succès."
+            }

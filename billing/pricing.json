@@ -1,0 +1,86 @@
+{
+  "currency": "EUR",
+  "pack_pricing": {
+    "pack_size": 6,
+    "pack_price_eur": 50,
+    "single_price_eur": 10
+  },
+  "plans": [
+    {
+      "code": "free",
+      "name": "Free",
+      "entitlements": ["ai_copilot", "catalog", "suppliers", "tables", "hr_directory"],
+      "quotas": { "ai_tokens_per_month": 0, "team_members": 2 }
+    },
+    {
+      "code": "pro",
+      "name": "Pro",
+      "entitlements": ["catalog", "clients", "invoicing", "quotations", "inventory"],
+      "quotas": { "ai_tokens_per_month": 100000, "team_members": 10 }
+    },
+    {
+      "code": "business",
+      "name": "Business",
+      "entitlements": [
+        "pos","invoicing","quotations","catalog","payments","subscriptions",
+        "inventory","warehouses","purchase_orders","suppliers","shipping","barcodes",
+        "accounting","expenses","banking","vat","fec_export","payroll_basic",
+        "menu","tables","reservations","kds","delivery","allergens",
+        "ai_copilot","demand_forecast","anomaly_detection","ocr_invoices","support_bot","recommendations",
+        "woo_sync","shopify_sync","marketplace_hub","price_rules","feeds","webhooks",
+        "admin_hub","access_auditor","dpo_suite","privacy_requests","hr_directory"
+      ],
+      "quotas": { "ai_tokens_per_month": 1000000, "team_members": 100 }
+    }
+  ],
+  "modules": [
+    { "code": "ai_copilot", "name": "Copilot IA", "price_cents": 0, "free": true, "category": "Intelligence Artificielle", "kind": "micro", "feature_flags": ["ai:copilot"] },
+    { "code": "pos", "name": "Point de vente (POS)", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "invoicing", "name": "Facturation", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "quotations", "name": "Devis", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "catalog", "name": "Catalogue produits", "price_cents": 0, "free": true, "category": "Commerce & Vente", "kind": "core" },
+    { "code": "payments", "name": "Paiements", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "subscriptions", "name": "Abonnements", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+
+    { "code": "inventory", "name": "Inventaire", "price_cents": 1000, "category": "Stock & Logistique", "kind": "micro" },
+    { "code": "warehouses", "name": "Entrepôts", "price_cents": 1000, "category": "Stock & Logistique", "kind": "micro" },
+    { "code": "purchase_orders", "name": "Bons d'achat", "price_cents": 1000, "category": "Stock & Logistique", "kind": "micro" },
+    { "code": "suppliers", "name": "Fournisseurs", "price_cents": 0, "free": true, "category": "Stock & Logistique", "kind": "core" },
+    { "code": "shipping", "name": "Expéditions", "price_cents": 1000, "category": "Stock & Logistique", "kind": "micro" },
+    { "code": "barcodes", "name": "Codes-barres", "price_cents": 1000, "category": "Stock & Logistique", "kind": "micro" },
+
+    { "code": "accounting", "name": "Comptabilité", "price_cents": 1000, "category": "Finance & Comptabilite", "kind": "micro" },
+    { "code": "expenses", "name": "Dépenses", "price_cents": 1000, "category": "Finance & Comptabilite", "kind": "micro" },
+    { "code": "banking", "name": "Banque", "price_cents": 1000, "category": "Finance & Comptabilite", "kind": "micro" },
+    { "code": "vat", "name": "TVA", "price_cents": 1000, "category": "Finance & Comptabilite", "kind": "micro" },
+    { "code": "fec_export", "name": "Export FEC", "price_cents": 1000, "category": "Finance & Comptabilite", "kind": "micro" },
+    { "code": "payroll_basic", "name": "Paie basique", "price_cents": 1000, "category": "Ressources Humaines", "kind": "micro" },
+
+    { "code": "menu", "name": "Menu", "price_cents": 1000, "category": "Restauration & Hotellerie", "kind": "micro" },
+    { "code": "tables", "name": "Tables", "price_cents": 0, "free": true, "category": "Restauration & Hotellerie", "kind": "core" },
+    { "code": "reservations", "name": "Réservations", "price_cents": 1000, "category": "Restauration & Hotellerie", "kind": "micro" },
+    { "code": "kds", "name": "KDS", "price_cents": 1000, "category": "Restauration & Hotellerie", "kind": "micro" },
+    { "code": "delivery", "name": "Livraison", "price_cents": 1000, "category": "Restauration & Hotellerie", "kind": "micro" },
+    { "code": "allergens", "name": "Allergènes", "price_cents": 1000, "category": "Restauration & Hotellerie", "kind": "micro" },
+
+    { "code": "demand_forecast", "name": "Prévision de la demande", "price_cents": 1000, "category": "Intelligence Artificielle", "kind": "micro", "feature_flags": ["ai:forecast"] },
+    { "code": "anomaly_detection", "name": "Détection d'anomalies", "price_cents": 1000, "category": "Reporting & BI", "kind": "micro" },
+    { "code": "ocr_invoices", "name": "OCR Factures", "price_cents": 1000, "category": "Administration & Autogestion", "kind": "micro" },
+    { "code": "support_bot", "name": "Support Bot", "price_cents": 1000, "category": "Intelligence Artificielle", "kind": "micro", "feature_flags": ["ai:support"] },
+    { "code": "recommendations", "name": "Recommandations", "price_cents": 1000, "category": "Intelligence Artificielle", "kind": "micro" },
+
+    { "code": "woo_sync", "name": "WooCommerce Sync", "price_cents": 1000, "category": "E-Commerce & API", "kind": "micro" },
+    { "code": "shopify_sync", "name": "Shopify Sync", "price_cents": 1000, "category": "E-Commerce & API", "kind": "micro" },
+    { "code": "marketplace_hub", "name": "Marketplace Hub", "price_cents": 1000, "category": "E-Commerce & API", "kind": "micro" },
+    { "code": "price_rules", "name": "Règles de prix", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "feeds", "name": "Flux", "price_cents": 1000, "category": "Commerce & Vente", "kind": "micro" },
+    { "code": "webhooks", "name": "Webhooks", "price_cents": 1000, "category": "E-Commerce & API", "kind": "micro" },
+
+    { "code": "admin_hub", "name": "Centre Admin", "price_cents": 1000, "category": "Administration & Autogestion", "kind": "micro" },
+    { "code": "access_auditor", "name": "Contrôle des accès", "price_cents": 1000, "category": "Administration & Autogestion", "kind": "micro" },
+    { "code": "dpo_suite", "name": "Suite DPO", "price_cents": 1000, "category": "Juridique & Securite", "kind": "micro" },
+    { "code": "privacy_requests", "name": "Gestion RGPD", "price_cents": 1000, "category": "Juridique & Securite", "kind": "micro" },
+
+    { "code": "hr_directory", "name": "Annuaire RH", "price_cents": 0, "free": true, "category": "Ressources Humaines", "kind": "core" }
+  ]
+}

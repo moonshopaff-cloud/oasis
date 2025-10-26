@@ -1,0 +1,2506 @@
+{
+  "collaboration": {
+    "description": "Suite collaboration temps réel",
+    "modules": {
+      "chat_hub": {
+        "metadata": {
+          "module_id": "collaboration_chat_hub",
+          "name": "Chat Hub",
+          "description": "Chat équipe temps réel avec IA intégrée",
+          "category": "collaboration",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Messages instantanés",
+          "Canaux thématiques",
+          "IA assistant chat",
+          "Partage fichiers",
+          "Mentions @user"
+        ],
+        "database": {
+          "tables": [
+            "chat_channels",
+            "chat_messages",
+            "chat_participants",
+            "chat_ai_responses"
+          ],
+          "migrations": [
+            "create_chat_channels.sql",
+            "create_chat_messages.sql",
+            "create_chat_participants.sql",
+            "create_chat_ai_responses.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/chat/channels",
+            "/api/chat/messages",
+            "/api/chat/ai-assist"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/collaboration/chat_hub/dashboard",
+            "/collaboration/chat_hub/settings",
+            "/collaboration/chat_hub/analytics"
+          ],
+          "components": [
+            "chat_hub_dashboard",
+            "chat_hub_form",
+            "chat_hub_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "chat_hub_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "drive_oasis": {
+        "metadata": {
+          "module_id": "collaboration_drive_oasis",
+          "name": "Drive Oasis",
+          "description": "Stockage cloud local avec sync multi-devices",
+          "category": "collaboration",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Stockage local",
+          "Sync temps réel",
+          "Versioning",
+          "Partage sécurisé",
+          "Prévisualisation"
+        ],
+        "database": {
+          "tables": [
+            "drive_files",
+            "drive_folders",
+            "drive_shares",
+            "drive_versions"
+          ],
+          "migrations": [
+            "create_drive_files.sql",
+            "create_drive_folders.sql",
+            "create_drive_shares.sql",
+            "create_drive_versions.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/drive/upload",
+            "/api/drive/download",
+            "/api/drive/share"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/collaboration/drive_oasis/dashboard",
+            "/collaboration/drive_oasis/settings",
+            "/collaboration/drive_oasis/analytics"
+          ],
+          "components": [
+            "drive_oasis_dashboard",
+            "drive_oasis_form",
+            "drive_oasis_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "drive_oasis_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "docs_collaboratifs": {
+        "metadata": {
+          "module_id": "collaboration_docs_collaboratifs",
+          "name": "Docs Collaboratifs",
+          "description": "Édition collaborative de documents",
+          "category": "collaboration",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Édition temps réel",
+          "Commentaires",
+          "Révisions",
+          "Templates",
+          "Export multi-format"
+        ],
+        "database": {
+          "tables": [
+            "collab_documents",
+            "collab_comments",
+            "collab_revisions",
+            "collab_templates"
+          ],
+          "migrations": [
+            "create_collab_documents.sql",
+            "create_collab_comments.sql",
+            "create_collab_revisions.sql",
+            "create_collab_templates.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/docs/create",
+            "/api/docs/edit",
+            "/api/docs/collaborate"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/collaboration/docs_collaboratifs/dashboard",
+            "/collaboration/docs_collaboratifs/settings",
+            "/collaboration/docs_collaboratifs/analytics"
+          ],
+          "components": [
+            "docs_collaboratifs_dashboard",
+            "docs_collaboratifs_form",
+            "docs_collaboratifs_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "docs_collaboratifs_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "agenda_sync": {
+        "metadata": {
+          "module_id": "collaboration_agenda_sync",
+          "name": "Agenda Sync",
+          "description": "Calendrier unifié avec synchronisation",
+          "category": "collaboration",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Calendrier partagé",
+          "Invitations",
+          "Rappels IA",
+          "Sync externe",
+          "Disponibilités"
+        ],
+        "database": {
+          "tables": [
+            "agenda_events",
+            "agenda_invitations",
+            "agenda_reminders",
+            "agenda_sync_configs"
+          ],
+          "migrations": [
+            "create_agenda_events.sql",
+            "create_agenda_invitations.sql",
+            "create_agenda_reminders.sql",
+            "create_agenda_sync_configs.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/agenda/events",
+            "/api/agenda/invite",
+            "/api/agenda/sync"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/collaboration/agenda_sync/dashboard",
+            "/collaboration/agenda_sync/settings",
+            "/collaboration/agenda_sync/analytics"
+          ],
+          "components": [
+            "agenda_sync_dashboard",
+            "agenda_sync_form",
+            "agenda_sync_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "agenda_sync_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "projets": {
+    "description": "Gestion de projets avancée",
+    "modules": {
+      "projects": {
+        "metadata": {
+          "module_id": "projets_projects",
+          "name": "Projects",
+          "description": "Gestion projets avec méthodologies agiles",
+          "category": "projets",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Kanban",
+          "Gantt",
+          "Sprints",
+          "Burndown",
+          "Roadmap"
+        ],
+        "database": {
+          "tables": [
+            "projects",
+            "project_tasks",
+            "project_sprints",
+            "project_boards"
+          ],
+          "migrations": [
+            "create_projects.sql",
+            "create_project_tasks.sql",
+            "create_project_sprints.sql",
+            "create_project_boards.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/projects/create",
+            "/api/projects/tasks",
+            "/api/projects/boards"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/projets/projects/dashboard",
+            "/projets/projects/settings",
+            "/projets/projects/analytics"
+          ],
+          "components": [
+            "projects_dashboard",
+            "projects_form",
+            "projects_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "projects_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "kpi_board_ia": {
+        "metadata": {
+          "module_id": "projets_kpi_board_ia",
+          "name": "KPI Board IA",
+          "description": "Tableaux de bord KPI avec insights IA",
+          "category": "projets",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "KPI temps réel",
+          "Insights IA",
+          "Alertes auto",
+          "Prédictions",
+          "Reporting"
+        ],
+        "database": {
+          "tables": [
+            "kpi_metrics",
+            "kpi_dashboards",
+            "kpi_insights",
+            "kpi_alerts"
+          ],
+          "migrations": [
+            "create_kpi_metrics.sql",
+            "create_kpi_dashboards.sql",
+            "create_kpi_insights.sql",
+            "create_kpi_alerts.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/kpi/metrics",
+            "/api/kpi/insights",
+            "/api/kpi/alerts"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/projets/kpi_board_ia/dashboard",
+            "/projets/kpi_board_ia/settings",
+            "/projets/kpi_board_ia/analytics"
+          ],
+          "components": [
+            "kpi_board_ia_dashboard",
+            "kpi_board_ia_form",
+            "kpi_board_ia_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "kpi_board_ia_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "workflow_builder": {
+        "metadata": {
+          "module_id": "projets_workflow_builder",
+          "name": "Workflow Builder",
+          "description": "Constructeur de workflows automatisés",
+          "category": "projets",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Designer graphique",
+          "Triggers",
+          "Actions",
+          "Conditions",
+          "Intégrations"
+        ],
+        "database": {
+          "tables": [
+            "workflows",
+            "workflow_steps",
+            "workflow_triggers",
+            "workflow_executions"
+          ],
+          "migrations": [
+            "create_workflows.sql",
+            "create_workflow_steps.sql",
+            "create_workflow_triggers.sql",
+            "create_workflow_executions.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/workflows/create",
+            "/api/workflows/execute",
+            "/api/workflows/monitor"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/projets/workflow_builder/dashboard",
+            "/projets/workflow_builder/settings",
+            "/projets/workflow_builder/analytics"
+          ],
+          "components": [
+            "workflow_builder_dashboard",
+            "workflow_builder_form",
+            "workflow_builder_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "workflow_builder_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "checklists_ia": {
+        "metadata": {
+          "module_id": "projets_checklists_ia",
+          "name": "Checklists IA",
+          "description": "Checklists intelligentes adaptatives",
+          "category": "projets",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Templates IA",
+          "Adaptation contexte",
+          "Suggestions",
+          "Completion auto",
+          "Analytics"
+        ],
+        "database": {
+          "tables": [
+            "checklists",
+            "checklist_items",
+            "checklist_templates",
+            "checklist_analytics"
+          ],
+          "migrations": [
+            "create_checklists.sql",
+            "create_checklist_items.sql",
+            "create_checklist_templates.sql",
+            "create_checklist_analytics.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/checklists/create",
+            "/api/checklists/suggest",
+            "/api/checklists/analytics"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/projets/checklists_ia/dashboard",
+            "/projets/checklists_ia/settings",
+            "/projets/checklists_ia/analytics"
+          ],
+          "components": [
+            "checklists_ia_dashboard",
+            "checklists_ia_form",
+            "checklists_ia_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "checklists_ia_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "marketing": {
+    "description": "Marketing digital automatisé",
+    "modules": {
+      "crm_campaigns": {
+        "metadata": {
+          "module_id": "marketing_crm_campaigns",
+          "name": "CRM+Campaigns",
+          "description": "CRM intégré avec campagnes marketing",
+          "category": "marketing",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Lead scoring",
+          "Campagnes email",
+          "Segmentation IA",
+          "Attribution",
+          "ROI tracking"
+        ],
+        "database": {
+          "tables": [
+            "crm_leads",
+            "crm_campaigns",
+            "crm_segments",
+            "crm_interactions"
+          ],
+          "migrations": [
+            "create_crm_leads.sql",
+            "create_crm_campaigns.sql",
+            "create_crm_segments.sql",
+            "create_crm_interactions.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/crm/leads",
+            "/api/crm/campaigns",
+            "/api/crm/segments"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/marketing/crm_campaigns/dashboard",
+            "/marketing/crm_campaigns/settings",
+            "/marketing/crm_campaigns/analytics"
+          ],
+          "components": [
+            "crm_campaigns_dashboard",
+            "crm_campaigns_form",
+            "crm_campaigns_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "crm_campaigns_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "seo_agent_pro": {
+        "metadata": {
+          "module_id": "marketing_seo_agent_pro",
+          "name": "SEO Agent Pro",
+          "description": "Agent IA pour optimisation SEO",
+          "category": "marketing",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Audit SEO auto",
+          "Suggestions mots-clés",
+          "Suivi positions",
+          "Content gaps",
+          "Competitor analysis"
+        ],
+        "database": {
+          "tables": [
+            "seo_audits",
+            "seo_keywords",
+            "seo_rankings",
+            "seo_recommendations"
+          ],
+          "migrations": [
+            "create_seo_audits.sql",
+            "create_seo_keywords.sql",
+            "create_seo_rankings.sql",
+            "create_seo_recommendations.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/seo/audit",
+            "/api/seo/keywords",
+            "/api/seo/rankings"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/marketing/seo_agent_pro/dashboard",
+            "/marketing/seo_agent_pro/settings",
+            "/marketing/seo_agent_pro/analytics"
+          ],
+          "components": [
+            "seo_agent_pro_dashboard",
+            "seo_agent_pro_form",
+            "seo_agent_pro_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "seo_agent_pro_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "copy_writer_ia": {
+        "metadata": {
+          "module_id": "marketing_copy_writer_ia",
+          "name": "Copy Writer IA",
+          "description": "Génération de contenu marketing IA",
+          "category": "marketing",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Templates marketing",
+          "A/B testing",
+          "Tone analysis",
+          "Multi-langue",
+          "Brand consistency"
+        ],
+        "database": {
+          "tables": [
+            "copy_templates",
+            "copy_generations",
+            "copy_tests",
+            "copy_analytics"
+          ],
+          "migrations": [
+            "create_copy_templates.sql",
+            "create_copy_generations.sql",
+            "create_copy_tests.sql",
+            "create_copy_analytics.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/copy/generate",
+            "/api/copy/test",
+            "/api/copy/optimize"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/marketing/copy_writer_ia/dashboard",
+            "/marketing/copy_writer_ia/settings",
+            "/marketing/copy_writer_ia/analytics"
+          ],
+          "components": [
+            "copy_writer_ia_dashboard",
+            "copy_writer_ia_form",
+            "copy_writer_ia_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "copy_writer_ia_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "social_automator": {
+        "metadata": {
+          "module_id": "marketing_social_automator",
+          "name": "Social Automator",
+          "description": "Automatisation réseaux sociaux",
+          "category": "marketing",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Publication auto",
+          "Engagement tracking",
+          "Hashtag IA",
+          "Best times",
+          "Cross-platform"
+        ],
+        "database": {
+          "tables": [
+            "social_accounts",
+            "social_posts",
+            "social_schedules",
+            "social_analytics"
+          ],
+          "migrations": [
+            "create_social_accounts.sql",
+            "create_social_posts.sql",
+            "create_social_schedules.sql",
+            "create_social_analytics.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/social/publish",
+            "/api/social/schedule",
+            "/api/social/analytics"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/marketing/social_automator/dashboard",
+            "/marketing/social_automator/settings",
+            "/marketing/social_automator/analytics"
+          ],
+          "components": [
+            "social_automator_dashboard",
+            "social_automator_form",
+            "social_automator_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "social_automator_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "rh": {
+    "description": "Ressources Humaines complètes",
+    "modules": {
+      "rh_suite": {
+        "metadata": {
+          "module_id": "rh_rh_suite",
+          "name": "RH Suite",
+          "description": "Suite RH complète intégrée",
+          "category": "rh",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Organigramme",
+          "Évaluations",
+          "Objectifs",
+          "1on1",
+          "Enquêtes"
+        ],
+        "database": {
+          "tables": [
+            "hr_employees",
+            "hr_evaluations",
+            "hr_objectives",
+            "hr_meetings"
+          ],
+          "migrations": [
+            "create_hr_employees.sql",
+            "create_hr_evaluations.sql",
+            "create_hr_objectives.sql",
+            "create_hr_meetings.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/hr/employees",
+            "/api/hr/evaluations",
+            "/api/hr/objectives"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/rh/rh_suite/dashboard",
+            "/rh/rh_suite/settings",
+            "/rh/rh_suite/analytics"
+          ],
+          "components": [
+            "rh_suite_dashboard",
+            "rh_suite_form",
+            "rh_suite_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "rh_suite_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "paie_pro": {
+        "metadata": {
+          "module_id": "rh_paie_pro",
+          "name": "Paie Pro",
+          "description": "Gestion paie automatisée",
+          "category": "rh",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Calculs auto",
+          "Bulletins",
+          "Charges sociales",
+          "DSN",
+          "Congés payés"
+        ],
+        "database": {
+          "tables": [
+            "payroll_employees",
+            "payroll_periods",
+            "payroll_calculations",
+            "payroll_declarations"
+          ],
+          "migrations": [
+            "create_payroll_employees.sql",
+            "create_payroll_periods.sql",
+            "create_payroll_calculations.sql",
+            "create_payroll_declarations.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/payroll/calculate",
+            "/api/payroll/bulletins",
+            "/api/payroll/dsn"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/rh/paie_pro/dashboard",
+            "/rh/paie_pro/settings",
+            "/rh/paie_pro/analytics"
+          ],
+          "components": [
+            "paie_pro_dashboard",
+            "paie_pro_form",
+            "paie_pro_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "paie_pro_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "recrutement_ia": {
+        "metadata": {
+          "module_id": "rh_recrutement_ia",
+          "name": "Recrutement IA",
+          "description": "Recrutement assisté par IA",
+          "category": "rh",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Parsing CV",
+          "Scoring candidats",
+          "Questions IA",
+          "Planification",
+          "Feedback auto"
+        ],
+        "database": {
+          "tables": [
+            "recruitment_jobs",
+            "recruitment_candidates",
+            "recruitment_interviews",
+            "recruitment_scores"
+          ],
+          "migrations": [
+            "create_recruitment_jobs.sql",
+            "create_recruitment_candidates.sql",
+            "create_recruitment_interviews.sql",
+            "create_recruitment_scores.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/recruitment/jobs",
+            "/api/recruitment/candidates",
+            "/api/recruitment/score"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/rh/recrutement_ia/dashboard",
+            "/rh/recrutement_ia/settings",
+            "/rh/recrutement_ia/analytics"
+          ],
+          "components": [
+            "recrutement_ia_dashboard",
+            "recrutement_ia_form",
+            "recrutement_ia_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "recrutement_ia_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "formation_hub": {
+        "metadata": {
+          "module_id": "rh_formation_hub",
+          "name": "Formation Hub",
+          "description": "Plateforme formation et développement",
+          "category": "rh",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Catalogues cours",
+          "Parcours perso",
+          "Tracking progrès",
+          "Certifications",
+          "Skills gap"
+        ],
+        "database": {
+          "tables": [
+            "training_courses",
+            "training_enrollments",
+            "training_progress",
+            "training_certifications"
+          ],
+          "migrations": [
+            "create_training_courses.sql",
+            "create_training_enrollments.sql",
+            "create_training_progress.sql",
+            "create_training_certifications.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/training/courses",
+            "/api/training/enroll",
+            "/api/training/progress"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/rh/formation_hub/dashboard",
+            "/rh/formation_hub/settings",
+            "/rh/formation_hub/analytics"
+          ],
+          "components": [
+            "formation_hub_dashboard",
+            "formation_hub_form",
+            "formation_hub_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "formation_hub_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "legal": {
+    "description": "Juridique et conformité",
+    "modules": {
+      "signature_electronique": {
+        "metadata": {
+          "module_id": "legal_signature_electronique",
+          "name": "Signature Électronique",
+          "description": "Signature documents sécurisée",
+          "category": "legal",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Multi-signataires",
+          "Certificats",
+          "Audit trail",
+          "Templates",
+          "Notifications"
+        ],
+        "database": {
+          "tables": [
+            "esign_documents",
+            "esign_signatures",
+            "esign_certificates",
+            "esign_audit_logs"
+          ],
+          "migrations": [
+            "create_esign_documents.sql",
+            "create_esign_signatures.sql",
+            "create_esign_certificates.sql",
+            "create_esign_audit_logs.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/esign/create",
+            "/api/esign/sign",
+            "/api/esign/verify"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/legal/signature_electronique/dashboard",
+            "/legal/signature_electronique/settings",
+            "/legal/signature_electronique/analytics"
+          ],
+          "components": [
+            "signature_electronique_dashboard",
+            "signature_electronique_form",
+            "signature_electronique_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "signature_electronique_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "audit_securite": {
+        "metadata": {
+          "module_id": "legal_audit_securite",
+          "name": "Audit Sécurité",
+          "description": "Audits sécurité automatisés",
+          "category": "legal",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Scans vulnérabilités",
+          "Compliance checks",
+          "Risk assessment",
+          "Remediation",
+          "Reporting"
+        ],
+        "database": {
+          "tables": [
+            "security_audits",
+            "security_vulnerabilities",
+            "security_compliance",
+            "security_risks"
+          ],
+          "migrations": [
+            "create_security_audits.sql",
+            "create_security_vulnerabilities.sql",
+            "create_security_compliance.sql",
+            "create_security_risks.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/security/audit",
+            "/api/security/compliance",
+            "/api/security/risks"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/legal/audit_securite/dashboard",
+            "/legal/audit_securite/settings",
+            "/legal/audit_securite/analytics"
+          ],
+          "components": [
+            "audit_securite_dashboard",
+            "audit_securite_form",
+            "audit_securite_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "audit_securite_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "legal_docs_ia": {
+        "metadata": {
+          "module_id": "legal_legal_docs_ia",
+          "name": "Legal Docs IA",
+          "description": "Génération documents juridiques IA",
+          "category": "legal",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Templates légaux",
+          "Clauses IA",
+          "Validation",
+          "Conformité",
+          "Versions"
+        ],
+        "database": {
+          "tables": [
+            "legal_templates",
+            "legal_documents",
+            "legal_clauses",
+            "legal_validations"
+          ],
+          "migrations": [
+            "create_legal_templates.sql",
+            "create_legal_documents.sql",
+            "create_legal_clauses.sql",
+            "create_legal_validations.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/legal/generate",
+            "/api/legal/validate",
+            "/api/legal/templates"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/legal/legal_docs_ia/dashboard",
+            "/legal/legal_docs_ia/settings",
+            "/legal/legal_docs_ia/analytics"
+          ],
+          "components": [
+            "legal_docs_ia_dashboard",
+            "legal_docs_ia_form",
+            "legal_docs_ia_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "legal_docs_ia_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "archivage_certifie": {
+        "metadata": {
+          "module_id": "legal_archivage_certifie",
+          "name": "Archivage Certifié",
+          "description": "Archivage légal sécurisé",
+          "category": "legal",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Coffre-fort numérique",
+          "Horodatage",
+          "Intégrité",
+          "Retention",
+          "Export légal"
+        ],
+        "database": {
+          "tables": [
+            "archive_documents",
+            "archive_certifications",
+            "archive_retentions",
+            "archive_exports"
+          ],
+          "migrations": [
+            "create_archive_documents.sql",
+            "create_archive_certifications.sql",
+            "create_archive_retentions.sql",
+            "create_archive_exports.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/archive/store",
+            "/api/archive/certify",
+            "/api/archive/export"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/legal/archivage_certifie/dashboard",
+            "/legal/archivage_certifie/settings",
+            "/legal/archivage_certifie/analytics"
+          ],
+          "components": [
+            "archivage_certifie_dashboard",
+            "archivage_certifie_form",
+            "archivage_certifie_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "archivage_certifie_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "bi": {
+    "description": "Business Intelligence avancée",
+    "modules": {
+      "bi_360": {
+        "metadata": {
+          "module_id": "bi_bi_360",
+          "name": "BI 360°",
+          "description": "Business Intelligence complète",
+          "category": "bi",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Dashboards dynamiques",
+          "Drill-down",
+          "Export",
+          "Alertes",
+          "Partage"
+        ],
+        "database": {
+          "tables": [
+            "bi_dashboards",
+            "bi_reports",
+            "bi_data_sources",
+            "bi_alerts"
+          ],
+          "migrations": [
+            "create_bi_dashboards.sql",
+            "create_bi_reports.sql",
+            "create_bi_data_sources.sql",
+            "create_bi_alerts.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/bi/dashboards",
+            "/api/bi/reports",
+            "/api/bi/data-sources"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/bi/bi_360/dashboard",
+            "/bi/bi_360/settings",
+            "/bi/bi_360/analytics"
+          ],
+          "components": [
+            "bi_360_dashboard",
+            "bi_360_form",
+            "bi_360_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "bi_360_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "forecast_ia_pro": {
+        "metadata": {
+          "module_id": "bi_forecast_ia_pro",
+          "name": "Forecast IA Pro",
+          "description": "Prévisions avancées par IA",
+          "category": "bi",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "ML forecasting",
+          "Scénarios",
+          "Confiance",
+          "Seasonality",
+          "Tendances"
+        ],
+        "database": {
+          "tables": [
+            "forecast_models",
+            "forecast_predictions",
+            "forecast_scenarios",
+            "forecast_accuracy"
+          ],
+          "migrations": [
+            "create_forecast_models.sql",
+            "create_forecast_predictions.sql",
+            "create_forecast_scenarios.sql",
+            "create_forecast_accuracy.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/forecast/predict",
+            "/api/forecast/scenarios",
+            "/api/forecast/accuracy"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/bi/forecast_ia_pro/dashboard",
+            "/bi/forecast_ia_pro/settings",
+            "/bi/forecast_ia_pro/analytics"
+          ],
+          "components": [
+            "forecast_ia_pro_dashboard",
+            "forecast_ia_pro_form",
+            "forecast_ia_pro_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "forecast_ia_pro_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "alerting_agent": {
+        "metadata": {
+          "module_id": "bi_alerting_agent",
+          "name": "Alerting Agent",
+          "description": "Système d'alertes intelligent",
+          "category": "bi",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Seuils dynamiques",
+          "ML anomalies",
+          "Escalade",
+          "Channels",
+          "Historique"
+        ],
+        "database": {
+          "tables": [
+            "alert_rules",
+            "alert_notifications",
+            "alert_escalations",
+            "alert_history"
+          ],
+          "migrations": [
+            "create_alert_rules.sql",
+            "create_alert_notifications.sql",
+            "create_alert_escalations.sql",
+            "create_alert_history.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/alerts/rules",
+            "/api/alerts/notify",
+            "/api/alerts/history"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/bi/alerting_agent/dashboard",
+            "/bi/alerting_agent/settings",
+            "/bi/alerting_agent/analytics"
+          ],
+          "components": [
+            "alerting_agent_dashboard",
+            "alerting_agent_form",
+            "alerting_agent_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "alerting_agent_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "knowledge_graph": {
+        "metadata": {
+          "module_id": "bi_knowledge_graph",
+          "name": "Knowledge Graph",
+          "description": "Graphe de connaissances métier",
+          "category": "bi",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Relations entités",
+          "Recherche graphe",
+          "Insights",
+          "Visualisation",
+          "API Graph"
+        ],
+        "database": {
+          "tables": [
+            "kg_entities",
+            "kg_relations",
+            "kg_properties",
+            "kg_queries"
+          ],
+          "migrations": [
+            "create_kg_entities.sql",
+            "create_kg_relations.sql",
+            "create_kg_properties.sql",
+            "create_kg_queries.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/kg/entities",
+            "/api/kg/query",
+            "/api/kg/visualize"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/bi/knowledge_graph/dashboard",
+            "/bi/knowledge_graph/settings",
+            "/bi/knowledge_graph/analytics"
+          ],
+          "components": [
+            "knowledge_graph_dashboard",
+            "knowledge_graph_form",
+            "knowledge_graph_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "knowledge_graph_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "commerce": {
+    "description": "Commerce et mobilité",
+    "modules": {
+      "store_builder": {
+        "metadata": {
+          "module_id": "commerce_store_builder",
+          "name": "Store Builder",
+          "description": "Constructeur e-commerce no-code",
+          "category": "commerce",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Templates shop",
+          "Drag & drop",
+          "Payments",
+          "Shipping",
+          "Analytics"
+        ],
+        "database": {
+          "tables": [
+            "store_templates",
+            "store_pages",
+            "store_products",
+            "store_orders"
+          ],
+          "migrations": [
+            "create_store_templates.sql",
+            "create_store_pages.sql",
+            "create_store_products.sql",
+            "create_store_orders.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/store/build",
+            "/api/store/publish",
+            "/api/store/analytics"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/commerce/store_builder/dashboard",
+            "/commerce/store_builder/settings",
+            "/commerce/store_builder/analytics"
+          ],
+          "components": [
+            "store_builder_dashboard",
+            "store_builder_form",
+            "store_builder_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "store_builder_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "logistics_pro": {
+        "metadata": {
+          "module_id": "commerce_logistics_pro",
+          "name": "Logistics Pro",
+          "description": "Logistique et expéditions avancées",
+          "category": "commerce",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Route optimization",
+          "Tracking",
+          "Multi-transporteurs",
+          "Coûts",
+          "SLA"
+        ],
+        "database": {
+          "tables": [
+            "logistics_shipments",
+            "logistics_routes",
+            "logistics_carriers",
+            "logistics_tracking"
+          ],
+          "migrations": [
+            "create_logistics_shipments.sql",
+            "create_logistics_routes.sql",
+            "create_logistics_carriers.sql",
+            "create_logistics_tracking.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/logistics/ship",
+            "/api/logistics/track",
+            "/api/logistics/optimize"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/commerce/logistics_pro/dashboard",
+            "/commerce/logistics_pro/settings",
+            "/commerce/logistics_pro/analytics"
+          ],
+          "components": [
+            "logistics_pro_dashboard",
+            "logistics_pro_form",
+            "logistics_pro_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "logistics_pro_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "mobile_suite": {
+        "metadata": {
+          "module_id": "commerce_mobile_suite",
+          "name": "Mobile Suite",
+          "description": "Suite mobile native",
+          "category": "commerce",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "PWA",
+          "App mobile",
+          "Offline",
+          "Push notifs",
+          "Géolocalisation"
+        ],
+        "database": {
+          "tables": [
+            "mobile_devices",
+            "mobile_sessions",
+            "mobile_notifications",
+            "mobile_analytics"
+          ],
+          "migrations": [
+            "create_mobile_devices.sql",
+            "create_mobile_sessions.sql",
+            "create_mobile_notifications.sql",
+            "create_mobile_analytics.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/mobile/register",
+            "/api/mobile/sync",
+            "/api/mobile/notify"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/commerce/mobile_suite/dashboard",
+            "/commerce/mobile_suite/settings",
+            "/commerce/mobile_suite/analytics"
+          ],
+          "components": [
+            "mobile_suite_dashboard",
+            "mobile_suite_form",
+            "mobile_suite_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "mobile_suite_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "multi_market_hub": {
+        "metadata": {
+          "module_id": "commerce_multi_market_hub",
+          "name": "Multi-Market Hub",
+          "description": "Gestion multi-marketplaces",
+          "category": "commerce",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Amazon",
+          "eBay",
+          "Cdiscount",
+          "Sync stocks",
+          "Prix dynamiques"
+        ],
+        "database": {
+          "tables": [
+            "marketplace_accounts",
+            "marketplace_products",
+            "marketplace_orders",
+            "marketplace_sync"
+          ],
+          "migrations": [
+            "create_marketplace_accounts.sql",
+            "create_marketplace_products.sql",
+            "create_marketplace_orders.sql",
+            "create_marketplace_sync.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/marketplace/connect",
+            "/api/marketplace/sync",
+            "/api/marketplace/orders"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/commerce/multi_market_hub/dashboard",
+            "/commerce/multi_market_hub/settings",
+            "/commerce/multi_market_hub/analytics"
+          ],
+          "components": [
+            "multi_market_hub_dashboard",
+            "multi_market_hub_form",
+            "multi_market_hub_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "multi_market_hub_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  },
+  "ia_avancee": {
+    "description": "IA et automatisation avancée",
+    "modules": {
+      "autopilot_v2": {
+        "metadata": {
+          "module_id": "ia_avancee_autopilot_v2",
+          "name": "Autopilot V2",
+          "description": "Orchestration IA multi-agents",
+          "category": "ia_avancee",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "13 agents IA",
+          "Priorités auto",
+          "Workflows IA",
+          "Monitoring",
+          "Learning"
+        ],
+        "database": {
+          "tables": [
+            "autopilot_agents",
+            "autopilot_tasks",
+            "autopilot_workflows",
+            "autopilot_learning"
+          ],
+          "migrations": [
+            "create_autopilot_agents.sql",
+            "create_autopilot_tasks.sql",
+            "create_autopilot_workflows.sql",
+            "create_autopilot_learning.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/autopilot/agents",
+            "/api/autopilot/orchestrate",
+            "/api/autopilot/monitor"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/ia_avancee/autopilot_v2/dashboard",
+            "/ia_avancee/autopilot_v2/settings",
+            "/ia_avancee/autopilot_v2/analytics"
+          ],
+          "components": [
+            "autopilot_v2_dashboard",
+            "autopilot_v2_form",
+            "autopilot_v2_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "autopilot_v2_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "custom_ai_builder": {
+        "metadata": {
+          "module_id": "ia_avancee_custom_ai_builder",
+          "name": "Custom AI Builder",
+          "description": "Constructeur IA personnalisée",
+          "category": "ia_avancee",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Model builder",
+          "Training",
+          "Fine-tuning",
+          "Deployment",
+          "Monitoring"
+        ],
+        "database": {
+          "tables": [
+            "ai_models",
+            "ai_training_data",
+            "ai_deployments",
+            "ai_performance"
+          ],
+          "migrations": [
+            "create_ai_models.sql",
+            "create_ai_training_data.sql",
+            "create_ai_deployments.sql",
+            "create_ai_performance.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/ai/build",
+            "/api/ai/train",
+            "/api/ai/deploy"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/ia_avancee/custom_ai_builder/dashboard",
+            "/ia_avancee/custom_ai_builder/settings",
+            "/ia_avancee/custom_ai_builder/analytics"
+          ],
+          "components": [
+            "custom_ai_builder_dashboard",
+            "custom_ai_builder_form",
+            "custom_ai_builder_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "custom_ai_builder_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "voice_assistant_oasis": {
+        "metadata": {
+          "module_id": "ia_avancee_voice_assistant_oasis",
+          "name": "Voice Assistant Oasis",
+          "description": "Assistant vocal local",
+          "category": "ia_avancee",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Speech-to-text",
+          "Commandes vocales",
+          "Réponses audio",
+          "Multilangue",
+          "Offline"
+        ],
+        "database": {
+          "tables": [
+            "voice_commands",
+            "voice_responses",
+            "voice_sessions",
+            "voice_training"
+          ],
+          "migrations": [
+            "create_voice_commands.sql",
+            "create_voice_responses.sql",
+            "create_voice_sessions.sql",
+            "create_voice_training.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/voice/listen",
+            "/api/voice/respond",
+            "/api/voice/train"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/ia_avancee/voice_assistant_oasis/dashboard",
+            "/ia_avancee/voice_assistant_oasis/settings",
+            "/ia_avancee/voice_assistant_oasis/analytics"
+          ],
+          "components": [
+            "voice_assistant_oasis_dashboard",
+            "voice_assistant_oasis_form",
+            "voice_assistant_oasis_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "voice_assistant_oasis_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      },
+      "memory_engine": {
+        "metadata": {
+          "module_id": "ia_avancee_memory_engine",
+          "name": "Memory Engine",
+          "description": "Moteur mémoire et apprentissage",
+          "category": "ia_avancee",
+          "version": "2026.1.0",
+          "status": "active",
+          "created_at": "2025-10-24T00:00:00Z",
+          "updated_at": "2025-10-24T00:00:00Z"
+        },
+        "features": [
+          "Préférences user",
+          "Contexte",
+          "Habitudes",
+          "Adaptation",
+          "Personnalisation"
+        ],
+        "database": {
+          "tables": [
+            "memory_profiles",
+            "memory_contexts",
+            "memory_patterns",
+            "memory_adaptations"
+          ],
+          "migrations": [
+            "create_memory_profiles.sql",
+            "create_memory_contexts.sql",
+            "create_memory_patterns.sql",
+            "create_memory_adaptations.sql"
+          ]
+        },
+        "api": {
+          "endpoints": [
+            "/api/memory/learn",
+            "/api/memory/adapt",
+            "/api/memory/personalize"
+          ],
+          "auth_required": true,
+          "rate_limit": "100/minute"
+        },
+        "frontend": {
+          "routes": [
+            "/ia_avancee/memory_engine/dashboard",
+            "/ia_avancee/memory_engine/settings",
+            "/ia_avancee/memory_engine/analytics"
+          ],
+          "components": [
+            "memory_engine_dashboard",
+            "memory_engine_form",
+            "memory_engine_list"
+          ],
+          "permissions": [
+            "read",
+            "write",
+            "admin"
+          ]
+        },
+        "ai_integration": {
+          "enabled": true,
+          "agents": [
+            "memory_engine_agent"
+          ],
+          "insights": true,
+          "automation": true
+        },
+        "pricing": {
+          "included_plans": [
+            "business",
+            "pro",
+            "corporate",
+            "dedicated"
+          ],
+          "addon_price": 12.0,
+          "enterprise_only": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+project_id = "oasis"
+
+[api]
+port = 8000
+schemas = ["public"]
+
+[db]
+port = 54322
+shadow_port = 54323
+major_version = 17
+
+[auth]
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080",
+  "http://127.0.0.1:8080",
+  "http://localhost:52810",
+  "http://127.0.0.1:52810",
+  "http://localhost:9000"
+]

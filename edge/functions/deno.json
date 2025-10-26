@@ -1,0 +1,18 @@
+﻿{
+  "tasks": {
+    "start": "supabase functions serve --env-file ../../.env --port 9000 --no-verify-jwt",
+    "test": "deno test --allow-env --allow-net --allow-read --allow-write"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1.0.5",
+    "stripe": "npm:stripe@13.11.0",
+    "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.46.0/+esm",
+    "pdf-lib": "npm:pdf-lib@1.17.1",
+    "smtp": "https://deno.land/x/smtp@v0.7.0/mod.ts"
+  },
+  "compilerOptions": {
+    "lib": ["deno.ns", "deno.unstable", "dom"]
+  },
+  "nodeModulesDir": "vendor"
+}
+

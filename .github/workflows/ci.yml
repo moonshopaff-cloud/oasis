@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+      - name: Flutter dependencies
+        working-directory: frontend_flutter
+        run: flutter pub get
+      - name: Flutter analyze
+        working-directory: frontend_flutter
+        run: flutter analyze
+      - name: Deno lint
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.45.5
+      - name: Deno test
+        working-directory: edge/functions
+        run: deno task test
+      - name: Supabase migrations lint
+        run: supabase migration lint --schema-dir supabase/migrations

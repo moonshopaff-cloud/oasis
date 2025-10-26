@@ -1,0 +1,273 @@
+{
+  "version": "2026.1.0",
+  "currency": "EUR",
+  "pricing_model": "TTC_2026",
+  "vat_rate": 0.20,
+  "effective_date": "2025-11-01",
+  
+  "plans": [
+    {
+      "code": "core",
+      "name": "Core",
+      "description": "Gratuit - Fonctionnalités essentielles pour démarrer",
+      "price_monthly_ttc": 0,
+      "price_yearly_ttc": 0,
+      "price_monthly_ht": 0,
+      "price_yearly_ht": 0,
+      "max_users": 3,
+      "max_clients": 30,
+      "max_documents": 50,
+      "max_storage_gb": 1,
+      "ai_tokens_monthly": 1000,
+      "support_level": "community",
+      "features": [
+        "5 modules de base inclus",
+        "Copilot IA basique",
+        "1 GB de stockage",
+        "Support communautaire",
+        "Watermark Oasis"
+      ],
+      "included_modules": [
+        "org_identity",
+        "catalog_basic", 
+        "clients_basic",
+        "ai_copilot_basic",
+        "dashboard_basic"
+      ],
+      "display_order": 1,
+      "popular": false
+    },
+    {
+      "code": "starter",
+      "name": "Starter", 
+      "description": "TPE - IA et modules essentiels pour petites entreprises",
+      "price_monthly_ttc": 18,
+      "price_yearly_ttc": 195,
+      "price_monthly_ht": 15,
+      "price_yearly_ht": 162.5,
+      "max_users": 5,
+      "max_clients": 200,
+      "max_documents": 500,
+      "max_storage_gb": 5,
+      "ai_tokens_monthly": 10000,
+      "support_level": "email",
+      "features": [
+        "15 modules inclus",
+        "IA + RAG avancé",
+        "5 GB de stockage", 
+        "Support email",
+        "Sans watermark",
+        "Intégrations de base"
+      ],
+      "included_modules": [
+        "pos", "invoicing", "quotations", "catalog", "clients",
+        "ai_copilot", "dashboard", "exports", "marketplace_basic",
+        "inventory_basic", "suppliers_basic", "accounting_basic",
+        "menu_basic", "tables_basic", "hr_directory"
+      ],
+      "display_order": 2,
+      "popular": false
+    },
+    {
+      "code": "business",
+      "name": "Business",
+      "description": "PME - Modules avancés + IA pour croissance",
+      "price_monthly_ttc": 47,
+      "price_yearly_ttc": 508,
+      "price_monthly_ht": 39.17,
+      "price_yearly_ht": 423.33,
+      "max_users": 15,
+      "max_clients": 1000,
+      "max_documents": 5000,
+      "max_storage_gb": 25,
+      "ai_tokens_monthly": 100000,
+      "support_level": "priority",
+      "features": [
+        "35 modules inclus",
+        "IA + Agents spécialisés",
+        "25 GB de stockage",
+        "Support prioritaire",
+        "Intégrations avancées",
+        "Automatisations workflow"
+      ],
+      "included_modules": [
+        "pos", "invoicing", "quotations", "catalog", "clients", "payments",
+        "subscriptions", "inventory", "warehouses", "purchase_orders", 
+        "suppliers", "shipping", "barcodes", "accounting", "expenses",
+        "banking", "vat", "payroll_basic", "menu", "tables", "reservations",
+        "kds", "delivery", "allergens", "ai_copilot", "demand_forecast",
+        "anomaly_detection", "ocr_invoices", "support_bot", "recommendations",
+        "woo_sync", "shopify_sync", "marketplace_hub", "admin_hub", "hr_directory"
+      ],
+      "display_order": 3,
+      "popular": true
+    },
+    {
+      "code": "pro", 
+      "name": "Pro",
+      "description": "Grandes PME - Autopilot V2 et modules illimités",
+      "price_monthly_ttc": 71,
+      "price_yearly_ttc": 767,
+      "price_monthly_ht": 59.17,
+      "price_yearly_ht": 639.17,
+      "max_users": 50,
+      "max_clients": -1,
+      "max_documents": -1,
+      "max_storage_gb": 100,
+      "ai_tokens_monthly": 500000,
+      "support_level": "phone",
+      "features": [
+        "55 modules inclus",
+        "Autopilot V2 complet",
+        "100 GB de stockage",
+        "Support téléphonique",
+        "API développeur",
+        "Workflow builder avancé",
+        "Memory Engine IA"
+      ],
+      "included_modules": "all_except_custom",
+      "display_order": 4,
+      "popular": false
+    },
+    {
+      "code": "corporate",
+      "name": "Corporate", 
+      "description": "Entreprises - IA personnalisée et modules illimités",
+      "price_monthly_ttc": 107,
+      "price_yearly_ttc": 1156,
+      "price_monthly_ht": 89.17,
+      "price_yearly_ht": 963.33,
+      "max_users": -1,
+      "max_clients": -1,
+      "max_documents": -1,
+      "max_storage_gb": 500,
+      "ai_tokens_monthly": 2000000,
+      "support_level": "dedicated",
+      "features": [
+        "Modules illimités",
+        "Custom AI Builder",
+        "500 GB de stockage",
+        "Support dédié",
+        "API illimitée",
+        "White-label options",
+        "Formation on-site",
+        "SLA 99.9%"
+      ],
+      "included_modules": "all",
+      "display_order": 5,
+      "popular": false
+    },
+    {
+      "code": "dedicated",
+      "name": "Dedicated",
+      "description": "Groupes - Infrastructure dédiée et support premium",
+      "price_monthly_ttc": 155,
+      "price_yearly_ttc": 1674,
+      "price_monthly_ht": 129.17,
+      "price_yearly_ht": 1395,
+      "max_users": -1,
+      "max_clients": -1,
+      "max_documents": -1,
+      "max_storage_gb": 2048,
+      "ai_tokens_monthly": -1,
+      "support_level": "premium_24_7",
+      "features": [
+        "Infrastructure dédiée",
+        "Private Cloud local",
+        "2 TB de stockage",
+        "Support 24/7 Premium",
+        "Développement custom",
+        "Intégrations sur mesure",
+        "Audit sécurité inclus",
+        "SLA 99.99%"
+      ],
+      "included_modules": "all_plus_custom",
+      "display_order": 6,
+      "popular": false
+    }
+  ],
+
+  "modules_addon": {
+    "price_per_module_ttc": 12,
+    "price_per_module_ht": 10,
+    "description": "Modules additionnels au-delà des inclus"
+  },
+
+  "ai_addons": {
+    "extra_tokens_1k": {
+      "name": "1000 tokens IA supplémentaires",
+      "price_ttc": 1.2,
+      "price_ht": 1.0
+    },
+    "custom_agent": {
+      "name": "Agent IA personnalisé",
+      "price_ttc": 60,
+      "price_ht": 50
+    },
+    "private_model": {
+      "name": "Modèle IA privé",
+      "price_ttc": 120,
+      "price_ht": 100
+    }
+  },
+
+  "storage_addons": {
+    "extra_storage_gb": {
+      "name": "Stockage additionnel par GB",
+      "price_ttc": 0.6,
+      "price_ht": 0.5
+    }
+  },
+
+  "support_addons": {
+    "priority_support": {
+      "name": "Support prioritaire",
+      "price_ttc": 24,
+      "price_ht": 20,
+      "description": "Réponse < 4h ouvrables"
+    },
+    "dedicated_support": {
+      "name": "Support dédié",
+      "price_ttc": 120,
+      "price_ht": 100, 
+      "description": "Account manager dédié"
+    }
+  },
+
+  "discounts": {
+    "yearly_discount": 0.08,
+    "volume_discounts": [
+      {
+        "min_users": 100,
+        "discount_percent": 5
+      },
+      {
+        "min_users": 500, 
+        "discount_percent": 10
+      },
+      {
+        "min_users": 1000,
+        "discount_percent": 15
+      }
+    ],
+    "startup_discount": {
+      "discount_percent": 50,
+      "max_duration_months": 12,
+      "criteria": "< 2 ans d'existence"
+    }
+  },
+
+  "payment": {
+    "methods": ["stripe", "bank_transfer", "sepa"],
+    "billing_cycles": ["monthly", "yearly"],
+    "trial_period_days": 14,
+    "grace_period_days": 7
+  },
+
+  "compliance": {
+    "vat_number_required": true,
+    "invoicing_automatic": true,
+    "rgpd_compliant": true,
+    "accounting_integration": true
+  }
+}

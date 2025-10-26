@@ -1,0 +1,127 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Supabase
+.branches
+.temp
+supabase/.branches
+supabase/.temp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+.venv
+
+# AI Service
+ai_service/models/*.gguf
+ai_service/models/*.bin
+ai_service/data/faiss.index*
+ai_service/data/*.json
+.oasis_licenses/
+
+# Flutter
+frontend_flutter/.dart_tool/
+frontend_flutter/.flutter-plugins
+frontend_flutter/.flutter-plugins-dependencies
+frontend_flutter/.packages
+frontend_flutter/.pub-cache/
+frontend_flutter/.pub/
+frontend_flutter/build/
+frontend_flutter/.idea/
+frontend_flutter/*.iml
+frontend_flutter/*.ipr
+frontend_flutter/*.iws
+frontend_flutter/.vscode/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Backup files
+*.bak
+*.backup
+
+# Archives (déjà présents, ne pas commit)
+*.zip
+patch_*/
+oasis_*.zip
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+temp.txt
+*.db
+*.sqlite
+oasis_memory.db
+
+# Test outputs & reports
+test_results/
+reports_2026/*.json
+reports_2026/*.log
+pipeline_report_*.json
+test_results_*.json
+monitor_realtime_2026.log
+oasis_master_pipeline.log
+build_oasis_2026.log
+oasis_ai_2026.log
+
+# Generated files Flutter
+frontend_flutter/lib/generated/
+frontend_flutter/lib/l10n/
+**/*.g.dart
+**/*.freezed.dart
+**/*.gr.dart
+**/*.mocks.dart
+
+# Coverage
+coverage/
+frontend_flutter/coverage/
+
+# Modules & patches (archives)
+modules_*/
+archives/
+
+# Docker
+docker-compose.override.yml
+
+# Snapshots
+snapshots/

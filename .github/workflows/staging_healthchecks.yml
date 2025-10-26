@@ -1,0 +1,41 @@
+name: Staging Health Checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+
+jobs:
+  health:
+    name: Health verification (staging)
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Frontend health
+        env:
+          FRONTEND_HEALTH_URL: ${{ secrets.FRONTEND_HEALTH_URL }}
+        run: |
+          if [ -z "$FRONTEND_HEALTH_URL" ]; then echo "FRONTEND_HEALTH_URL not set" && exit 1; fi
+          echo "Checking $FRONTEND_HEALTH_URL"
+          curl -fsSL --max-time 15 "$FRONTEND_HEALTH_URL" >/dev/null
+
+      - name: Edge health
+        env:
+          EDGE_HEALTH_URLS: ${{ secrets.EDGE_HEALTH_URLS }}
+        run: |
+          if [ -z "$EDGE_HEALTH_URLS" ]; then echo "EDGE_HEALTH_URLS not set" && exit 1; fi
+          IFS=',' read -ra URLS <<< "$EDGE_HEALTH_URLS"
+          for u in "${URLS[@]}"; do
+            u_trimmed=$(echo "$u" | xargs)
+            [ -z "$u_trimmed" ] && continue
+            echo "Checking $u_trimmed"
+            curl -fsSL --max-time 15 "$u_trimmed" >/dev/null
+          done
+
+      - name: AI health
+        env:
+          AI_HEALTH_URL: ${{ secrets.AI_HEALTH_URL }}
+        run: |
+          if [ -z "$AI_HEALTH_URL" ]; then echo "AI_HEALTH_URL not set" && exit 1; fi
+          echo "Checking $AI_HEALTH_URL"
+          curl -fsSL --max-time 15 "$AI_HEALTH_URL" | jq -e '.ok == true' >/dev/null 2>&1 || (echo 'AI health not OK' && exit 1)
