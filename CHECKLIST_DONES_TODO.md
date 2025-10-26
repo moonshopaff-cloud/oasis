@@ -1,6 +1,6 @@
 # CHECKLIST DONES & TODO — OASIS
 
-**Date:** 2025-10-26
+**Date:** 2025-10-27
 **Version:** v2026.1
 **Status:** PHASE A (Audit) ✅ TERMINÉE → PHASE B (Plan) → PHASE C (Corrections)
 
@@ -135,23 +135,23 @@
 
 ### CRITIQUE 🔴 (Bloquant production)
 
-#### C.1 — Tests
-- [ ] Créer structure test/
-  - [ ] test/unit/ (providers, services)
-  - [ ] test/integration/ (flows end-to-end)
-  - [ ] test/widget/ (UI components)
-- [ ] Tests unitaires providers (clients, documents, billing, etc.)
-- [ ] Tests unitaires services (supabase_service, pdf_service, etc.)
-- [ ] Tests widget pour composants critiques
-- [ ] Tests intégration pour flows principaux
-  - [ ] Login → Dashboard → Logout
-  - [ ] Create Client → Create Invoice → Generate PDF
-  - [ ] Marketplace → Checkout → Activate Module
-- [ ] Tests E2E avec flutter_driver ou Playwright
-- [ ] Coverage ≥ 70%
-- [ ] CI: flutter test --coverage obligatoire
+#### C.1 - Tests
+- [x] Cr�er structure test/
+  - [x] test/unit/ (providers, services)
+  - [x] test/integration/ (flows end-to-end)
+  - [x] test/widget/ (UI components)
+- [x] Tests unitaires providers (clients, documents, billing, etc.)
+- [x] Tests unitaires services (supabase_service, pdf_service, etc.)
+- [x] Tests widget pour composants critiques
+- [~] Tests int�gration pour flows principaux
+  - [x] Login -> Dashboard -> CRUD Clients -> Logout
+  - [ ] Create Client -> Create Invoice -> Generate PDF
+  - [ ] Marketplace -> Checkout -> Activate Module
+- [~] Tests E2E (integration_test binding, device requis)
+- [x] Coverage = 70 % (filtered core/providers/modules)
+- [x] CI: flutter test --coverage obligatoire
 
-#### C.2 — Architecture Flutter (Refactoring majeur)
+#### C.2 - Architecture Flutter (Refactoring majeur) — Architecture Flutter (Refactoring majeur)
 - [ ] Créer lib/core/
   - [ ] core/config/ (centraliser config)
   - [ ] core/theme/ (déplacer theme/)
@@ -356,12 +356,19 @@
 - [ ] AuthGuard, RoleGuard, PlanGuard
 - [ ] Provider entitlements
 
-### PR C3 — RLS Hardening + Tests 🔴 Critique
-- [ ] Policies uniformes
-- [ ] supabase/tests/_rls_test.sql
-- [ ] CI Supabase → tests SQL
+### PR C3 - RLS Hardening + Tests ?
+- [x] Policies uniformes
+- [x] supabase/tests/_rls_test.sql
+- [x] CI Supabase ? tests SQL
 
-### PR C4 — Tests Flutter 🔴 Critique
+### PR C4 - Tests Flutter ?
+- [x] Structure test/ (unit, widget, integration)
+- [x] Tests providers, services, widgets
+- [x] Coverage = 70 %
+- [x] CI: flutter test --coverage + integration_test
+
+### PR C5 - Clean Architecture (� r�aliser)
+ — Tests Flutter 🔴 Critique
 - [ ] Structure test/ (unit, widget, integration)
 - [ ] Tests providers, services, widgets
 - [ ] Coverage ≥ 70%
@@ -490,5 +497,7 @@
 
 ---
 
-**Dernière mise à jour:** 2025-10-26
+**Dernière mise à jour:** 2025-10-27
 **Prochain jalon:** Validation PHASE A → Génération PLAN_GLOBAL.md → Attente feu vert
+
+
