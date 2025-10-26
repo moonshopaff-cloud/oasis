@@ -15,4 +15,14 @@ class AppConfig {
     'OASIS_BRAND_NAME',
     defaultValue: OASIS_BRAND_NAME,
   );
+
+  static const sentryDsn = String.fromEnvironment(
+    'SENTRY_DSN',
+    defaultValue: '', // Empty in dev, set via GitHub secrets in prod
+  );
+
+  static const environment = String.fromEnvironment(
+    'ENVIRONMENT',
+    defaultValue: 'development',
+  );
 }

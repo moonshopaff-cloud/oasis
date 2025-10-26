@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:oasis/pages/account/my_account_page.dart';
 import 'package:oasis/pages/admin/audit_log_page.dart';
+import 'package:oasis/pages/admin/app_logs_page.dart';
 import 'package:oasis/pages/admin/limits_quota_page.dart';
 import 'package:oasis/pages/admin/admin_marketplace_page.dart';
 import 'package:oasis/pages/admin/admin_dashboard_page.dart';
@@ -462,6 +463,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutePath.adminAudit,
             builder: (context, state) => const AuditLogPage(),
+          ),
+          GoRoute(
+            path: AppRoutePath.adminLogs,
+            builder: (context, state) => const AppLogsPage(),
           ),
           GoRoute(
             path: AppRoutePath.adminLimits,
