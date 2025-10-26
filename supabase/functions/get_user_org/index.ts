@@ -61,7 +61,7 @@ serve(async (req) => {
         orgId: data.org_id,
         role: data.role,
       },
-    });
+    }, 200, true); // Enable caching for successful responses
   } catch (error) {
     console.error("[get_user_org] Exception:", error);
     return json(
@@ -71,9 +71,24 @@ serve(async (req) => {
   }
 });
 
-function json(payload: unknown, status = 200): Response {
+function json(payload: unknown, status = 200, cacheable = false): Response {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+  };
+
+  // Add cache headers for successful cacheable responses
+  if (status === 200 && cacheable) {
+    headers["Cache-Control"] = "public, max-age=600, s-maxage=600"; // 10 minutes
+    headers["CDN-Cache-Control"] = "max-age=600";
+    headers["Vercel-CDN-Cache-Control"] = "max-age=600";
+  } else {
+    // Don't cache errors or non-cacheable responses
+    headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
+  }
+
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers,
   });
 }

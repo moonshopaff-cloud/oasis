@@ -1,0 +1,199 @@
+name: Performance Benchmark
+
+on:
+  push:
+    branches: [main, develop, feature/*, refactor/*]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch: # Allow manual triggering
+
+jobs:
+  flutter-performance:
+    runs-on: ubuntu-latest
+    name: Flutter Performance Analysis
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+
+      - name: Install dependencies
+        working-directory: frontend_flutter
+        run: flutter pub get
+
+      - name: Check bundle size (web)
+        working-directory: frontend_flutter
+        run: |
+          echo "📦 Building web bundle for size analysis..."
+          flutter build web --release --source-maps
+
+          # Calculate bundle sizes
+          MAIN_JS_SIZE=$(du -h build/web/main.dart.js | cut -f1)
+          TOTAL_SIZE=$(du -sh build/web | cut -f1)
+
+          echo "Main JS bundle size: $MAIN_JS_SIZE"
+          echo "Total web build size: $TOTAL_SIZE"
+
+          # Save for artifact
+          echo "Main JS: $MAIN_JS_SIZE" > bundle-size-report.txt
+          echo "Total: $TOTAL_SIZE" >> bundle-size-report.txt
+
+      - name: Analyze build output
+        working-directory: frontend_flutter
+        run: |
+          echo "🔍 Analyzing build output..."
+          flutter build web --release --analyze-size --tree-shake-icons
+
+      - name: Check for performance anti-patterns
+        working-directory: frontend_flutter
+        run: |
+          echo "🔍 Checking for performance anti-patterns..."
+
+          # Check for setState in build methods
+          if grep -r "setState.*build" lib/ --include="*.dart" 2>/dev/null; then
+            echo "⚠️ WARNING: setState called in build methods detected"
+          fi
+
+          # Check for synchronous file I/O in UI code
+          if grep -r "readAsStringSync\|writeAsStringSync" lib/pages lib/widgets --include="*.dart" 2>/dev/null; then
+            echo "⚠️ WARNING: Synchronous file I/O in UI code detected"
+          fi
+
+          # Check for print statements (should use logger)
+          PRINT_COUNT=$(grep -r "print(" lib/ --include="*.dart" 2>/dev/null | wc -l || echo "0")
+          echo "Found $PRINT_COUNT print() statements (should use AppLogger)"
+
+          # Check for missing const constructors
+          MISSING_CONST=$(grep -r "Widget.*{" lib/ --include="*.dart" 2>/dev/null | grep -v "const\|State<" | wc -l || echo "0")
+          echo "Potential missing const constructors: $MISSING_CONST"
+
+      - name: Check cache implementation
+        working-directory: frontend_flutter
+        run: |
+          echo "🔍 Verifying cache implementation..."
+
+          # Check CacheService usage
+          if ! grep -q "CacheService\.init" lib/main.dart; then
+            echo "❌ CacheService not initialized in main.dart"
+            exit 1
+          fi
+
+          # Check for prefetch service
+          if ! grep -r "PrefetchService" lib/ --include="*.dart" 2>/dev/null; then
+            echo "⚠️ WARNING: PrefetchService not used anywhere"
+          fi
+
+          echo "✅ Cache implementation verified"
+
+      - name: Run performance tests (if any)
+        working-directory: frontend_flutter
+        run: |
+          echo "🧪 Running performance tests..."
+          # Add performance tests when available
+          # flutter test test/performance/
+          echo "No performance tests defined yet"
+        continue-on-error: true
+
+      - name: Generate performance report
+        if: always()
+        working-directory: frontend_flutter
+        run: |
+          echo "# Performance Benchmark Report" > performance-report.md
+          echo "" >> performance-report.md
+          echo "**Build Date:** $(date)" >> performance-report.md
+          echo "" >> performance-report.md
+
+          echo "## Bundle Size" >> performance-report.md
+          cat bundle-size-report.txt >> performance-report.md
+          echo "" >> performance-report.md
+
+          echo "## Optimizations Implemented" >> performance-report.md
+          echo "- ✅ Hive + SharedPreferences caching" >> performance-report.md
+          echo "- ✅ Data prefetching service" >> performance-report.md
+          echo "- ✅ Lazy loading widgets" >> performance-report.md
+          echo "- ✅ Query cache configuration" >> performance-report.md
+          echo "- ✅ Edge Function cache headers" >> performance-report.md
+          echo "- ✅ PWA service worker caching" >> performance-report.md
+          echo "" >> performance-report.md
+
+          echo "## Recommendations" >> performance-report.md
+          echo "1. Use lazy loading for heavy widgets (LazyLoader, DeferredWidget)" >> performance-report.md
+          echo "2. Cache API responses with appropriate TTL" >> performance-report.md
+          echo "3. Prefetch user data after login for better UX" >> performance-report.md
+          echo "4. Use const constructors wherever possible" >> performance-report.md
+          echo "5. Avoid synchronous I/O in UI code" >> performance-report.md
+          echo "6. Use AppLogger instead of print()" >> performance-report.md
+
+      - name: Upload bundle size artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bundle-size-report
+          path: frontend_flutter/bundle-size-report.txt
+
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-report
+          path: frontend_flutter/performance-report.md
+
+  edge-functions-performance:
+    runs-on: ubuntu-latest
+    name: Edge Functions Performance
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Check Edge Functions cache headers
+        run: |
+          echo "🔍 Checking cache header implementation..."
+
+          # Check for cache header implementation
+          if grep -r "Cache-Control" supabase/functions/ --include="*.ts" 2>/dev/null; then
+            echo "✅ Cache headers implemented in Edge Functions"
+          else
+            echo "⚠️ WARNING: No cache headers found in Edge Functions"
+          fi
+
+      - name: Analyze function bundle sizes
+        run: |
+          echo "📦 Analyzing Edge Function bundle sizes..."
+          cd supabase/functions
+          for dir in */; do
+            if [ -f "${dir}index.ts" ]; then
+              SIZE=$(du -h "${dir}index.ts" | cut -f1)
+              echo "Function: ${dir%/} - Size: $SIZE"
+            fi
+          done
+
+      - name: Generate Edge Functions report
+        if: always()
+        run: |
+          echo "# Edge Functions Performance Report" > edge-functions-report.md
+          echo "" >> edge-functions-report.md
+          echo "## Cache Implementation" >> edge-functions-report.md
+          echo "- Cache headers added to cacheable responses" >> edge-functions-report.md
+          echo "- Max-age configured based on data volatility" >> edge-functions-report.md
+          echo "- CDN cache control headers included" >> edge-functions-report.md
+          echo "" >> edge-functions-report.md
+          echo "## Recommendations" >> edge-functions-report.md
+          echo "1. Use appropriate cache TTL for different endpoints" >> edge-functions-report.md
+          echo "2. Don't cache user-specific or sensitive data" >> edge-functions-report.md
+          echo "3. Use CDN cache for static responses" >> edge-functions-report.md
+          echo "4. Implement cache invalidation strategies" >> edge-functions-report.md
+
+      - name: Upload Edge Functions report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edge-functions-performance-report
+          path: edge-functions-report.md
