@@ -1,24 +1,28 @@
 {
-  "name": "Oasis Console",
+  "name": "Oasis - Gestion d'entreprise SaaS",
   "short_name": "Oasis",
+  "description": "Plateforme SaaS complète pour gérer votre entreprise : clients, factures, produits, reporting et plus encore.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101828",
+  "background_color": "#ffffff",
   "theme_color": "#2563eb",
-  "description": "Pilotez vos modules Oasis SaaS, vos documents et vos automatisations en toute conformité.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
-  "categories": ["business", "productivity"],
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
   "icons": [
     {
       "src": "icons/Icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/Icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/Icon-maskable-192.png",
@@ -31,6 +35,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/dashboard.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
     }
   ]
 }

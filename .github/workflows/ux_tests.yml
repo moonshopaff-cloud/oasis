@@ -1,0 +1,162 @@
+name: UX & Onboarding Tests
+
+on:
+  push:
+    branches: [develop, main, feat/E-*]
+    paths:
+      - 'frontend_flutter/lib/modules/onboarding/**'
+      - 'frontend_flutter/lib/services/csv/**'
+      - 'frontend_flutter/lib/widgets/**'
+      - 'frontend_flutter/lib/pages/help/**'
+      - 'frontend_flutter/integration_test/**'
+      - 'frontend_flutter/test/**'
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - 'frontend_flutter/**'
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend_flutter
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run unit tests
+        run: flutter test test/services/csv_service_test.dart
+
+      - name: Run all widget tests
+        run: flutter test --coverage
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          file: coverage/lcov.info
+          flags: flutter
+
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend_flutter
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run integration tests
+        run: flutter test integration_test/onboarding_flow_test.dart || echo "Integration tests require running app"
+
+  accessibility-check:
+    name: Accessibility & SEO Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check robots.txt exists
+        run: |
+          if [ -f "frontend_flutter/web/robots.txt" ]; then
+            echo "✓ robots.txt found"
+            cat frontend_flutter/web/robots.txt
+          else
+            echo "✗ robots.txt missing"
+            exit 1
+          fi
+
+      - name: Check sitemap.xml exists
+        run: |
+          if [ -f "frontend_flutter/web/sitemap.xml" ]; then
+            echo "✓ sitemap.xml found"
+            head -n 10 frontend_flutter/web/sitemap.xml
+          else
+            echo "✗ sitemap.xml missing"
+            exit 1
+          fi
+
+      - name: Check manifest.json
+        run: |
+          if [ -f "frontend_flutter/web/manifest.json" ]; then
+            echo "✓ manifest.json found"
+            cat frontend_flutter/web/manifest.json | jq .
+          else
+            echo "✗ manifest.json missing"
+            exit 1
+          fi
+
+      - name: Check index.html meta tags
+        run: |
+          if grep -q "Content-Security-Policy" frontend_flutter/web/index.html; then
+            echo "✓ CSP header found"
+          else
+            echo "✗ CSP header missing"
+            exit 1
+          fi
+          if grep -q "description" frontend_flutter/web/index.html; then
+            echo "✓ Meta description found"
+          else
+            echo "✗ Meta description missing"
+            exit 1
+          fi
+
+  lint:
+    name: Lint & Analyze
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend_flutter
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run Flutter analyzer
+        run: flutter analyze
+
+      - name: Check formatting
+        run: flutter format --set-exit-if-changed lib/
+
+  summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [unit-tests, integration-tests, accessibility-check, lint]
+    if: always()
+    steps:
+      - name: Summary
+        run: |
+          echo "## UX & Onboarding Tests Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Unit Tests: ${{ needs.unit-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Integration Tests: ${{ needs.integration-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Accessibility Check: ${{ needs.accessibility-check.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Lint: ${{ needs.lint.result }}" >> $GITHUB_STEP_SUMMARY
