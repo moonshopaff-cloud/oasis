@@ -1,9 +1,6 @@
 /// Router guards for authentication and authorization
 library;
 
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
 /// Guard to check if user is authenticated
 class AuthGuard {
   const AuthGuard();
