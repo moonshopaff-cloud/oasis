@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+  "@@context": "English translations for Oasis SaaS",
+
+  "appTitle": "Oasis",
+  "@appTitle": {
+    "description": "Application title"
+  },
+
+  "login": "Login",
+  "logout": "Logout",
+  "email": "Email",
+  "password": "Password",
+  "forgotPassword": "Forgot password?",
+  "register": "Register",
+  "signIn": "Sign In",
+  "signUp": "Sign Up",
+
+  "dashboard": "Dashboard",
+  "clients": "Clients",
+  "products": "Products",
+  "invoices": "Invoices",
+  "reports": "Reports",
+  "settings": "Settings",
+
+  "add": "Add",
+  "edit": "Edit",
+  "delete": "Delete",
+  "save": "Save",
+  "cancel": "Cancel",
+  "search": "Search",
+  "filter": "Filter",
+  "export": "Export",
+
+  "loading": "Loading...",
+  "error": "An error occurred",
+  "noData": "No data available",
+  "success": "Success",
+
+  "welcomeMessage": "Welcome to Oasis",
+  "@welcomeMessage": {
+    "description": "Welcome message shown on dashboard"
+  }
+}

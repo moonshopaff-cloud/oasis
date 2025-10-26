@@ -1,0 +1,38 @@
+{
+  "@@locale": "es",
+  "@@context": "Traducciones españolas para Oasis SaaS",
+
+  "appTitle": "Oasis",
+
+  "login": "Iniciar sesión",
+  "logout": "Cerrar sesión",
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "register": "Registrarse",
+  "signIn": "Iniciar sesión",
+  "signUp": "Crear cuenta",
+
+  "dashboard": "Panel de control",
+  "clients": "Clientes",
+  "products": "Productos",
+  "invoices": "Facturas",
+  "reports": "Informes",
+  "settings": "Configuración",
+
+  "add": "Añadir",
+  "edit": "Editar",
+  "delete": "Eliminar",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "search": "Buscar",
+  "filter": "Filtrar",
+  "export": "Exportar",
+
+  "loading": "Cargando...",
+  "error": "Ocurrió un error",
+  "noData": "No hay datos disponibles",
+  "success": "Éxito",
+
+  "welcomeMessage": "Bienvenido a Oasis"
+}

@@ -17,19 +17,43 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Oasis - Plateforme SaaS complète pour gérer votre entreprise : clients, factures, produits, reporting et plus encore.">
+  <meta name="keywords" content="SaaS, ERP, CRM, facturation, gestion entreprise, tableau de bord">
+  <meta name="author" content="Oasis">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oasis.app/">
+  <meta property="og:title" content="Oasis - Plateforme SaaS de gestion d'entreprise">
+  <meta property="og:description" content="Pilotez vos modules Oasis SaaS, vos documents et vos automatisations en toute conformité.">
+  <meta property="og:image" content="icons/Icon-512.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://oasis.app/">
+  <meta property="twitter:title" content="Oasis - Plateforme SaaS de gestion d'entreprise">
+  <meta property="twitter:description" content="Pilotez vos modules Oasis SaaS, vos documents et vos automatisations en toute conformité.">
+  <meta property="twitter:image" content="icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="oasis">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Oasis">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>oasis</title>
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Oasis - Gestion d'entreprise SaaS</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -46,5 +70,20 @@
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/flutter_service_worker.js')
+          .then((registration) => {
+            console.log('Service Worker registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
 </body>
 </html>

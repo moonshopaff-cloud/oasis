@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:oasis/app_config.dart';
+import 'package:oasis/core/l10n/generated/app_localizations.dart';
 import 'package:oasis/router/app_router.dart';
 import 'package:oasis/services/supabase_service.dart';
 import 'package:oasis/theme/app_theme.dart';
@@ -29,15 +30,26 @@ class OasisApp extends ConsumerWidget {
       darkTheme: buildDarkTheme(),
       routerConfig: router,
       debugShowCheckedModeBanner: false,
-      supportedLocales: const [
-        Locale('fr'),
-        Locale('en'),
-      ],
+      // Supported locales: French, English, Spanish
+      supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
+        AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // Auto-detect user's locale from device/browser
+      localeResolutionCallback: (locale, supportedLocales) {
+        if (locale != null) {
+          for (var supportedLocale in supportedLocales) {
+            if (supportedLocale.languageCode == locale.languageCode) {
+              return supportedLocale;
+            }
+          }
+        }
+        // Default to French
+        return const Locale('fr');
+      },
     );
   }
 }
