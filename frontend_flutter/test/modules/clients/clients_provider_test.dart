@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:oasis/modules/clients/data/clients_repository.dart';
-import 'package:oasis/modules/clients/domain/client_summary.dart';
-import 'package:oasis/modules/shared/data/table_gateway.dart';
+import 'package:oasis/modules/clients/clients_injection.dart';
+import 'package:oasis/modules/clients/domain/entities/client_summary.dart';
+import 'package:oasis/modules/clients/domain/repositories/clients_repository.dart';
+import 'package:oasis/modules/clients/presentation/providers/clients_provider.dart';
 import 'package:oasis/providers/auth_provider.dart';
-import 'package:oasis/providers/clients_provider.dart';
 import 'package:oasis/services/supabase_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,22 +17,42 @@ class _FakeAuthController extends AuthController {
   }
 }
 
-class _FakeClientsRepository extends ClientsRepository {
-  _FakeClientsRepository(this._results)
-      : super(gateway: InMemoryTableGateway());
+class _FakeClientsRepository implements IClientsRepository {
+  _FakeClientsRepository(this._results);
 
   final List<ClientSummary> _results;
   bool? simulatedFlag;
   String? lastOrgId;
 
   @override
-  Future<List<ClientSummary>> fetchClients({
+  Future<List<ClientSummary>> list({
     required String orgId,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     lastOrgId = orgId;
     simulatedFlag = simulated;
     return _results;
+  }
+
+  @override
+  Future<ClientSummary> create({
+    required String orgId,
+    required ClientSummary client,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> delete({required String id, required String orgId}) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ClientSummary> update({
+    required String id,
+    required ClientSummary client,
+  }) {
+    throw UnimplementedError();
   }
 }
 

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oasis/modules/accounting/domain/document_summary.dart';
+import 'package:oasis/modules/accounting/domain/entities/document_summary.dart';
 
 void main() {
   test('DocumentSummary.fromJson parses ISO dates when present', () {

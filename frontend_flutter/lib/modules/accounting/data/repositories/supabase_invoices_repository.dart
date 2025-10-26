@@ -1,18 +1,27 @@
-import 'package:oasis/modules/accounting/domain/document_summary.dart';
-import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:uuid/uuid.dart';
 
-class InvoicesRepository {
-  InvoicesRepository({TableGateway? gateway})
-      : _gateway = gateway ?? SupabaseTableGateway();
+import 'package:oasis/modules/accounting/data/mappers/document_mapper.dart';
+import 'package:oasis/modules/accounting/domain/entities/document_summary.dart';
+import 'package:oasis/modules/accounting/domain/repositories/invoices_repository.dart';
+import 'package:oasis/modules/shared/data/table_gateway.dart';
+
+class SupabaseInvoicesRepository implements IInvoicesRepository {
+  SupabaseInvoicesRepository({
+    TableGateway? gateway,
+    DocumentMapper? mapper,
+  })  : _gateway = gateway ?? SupabaseTableGateway(),
+        _mapper = mapper ?? const DocumentMapper();
 
   final TableGateway _gateway;
+  final DocumentMapper _mapper;
+
   static const _table = 'documents';
 
-  Future<List<DocumentSummary>> fetchDocuments({
+  @override
+  Future<List<DocumentSummary>> list({
     required String orgId,
     required String docType,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     if (simulated) {
       return _simulatedDocuments(docType);
@@ -32,35 +41,38 @@ class InvoicesRepository {
       ],
       filters: {'doc_type': docType},
     );
-    return rows.map(DocumentSummary.fromJson).toList();
+    return rows.map(_mapper.fromMap).toList();
   }
 
-  Future<DocumentSummary> createDocument({
+  @override
+  Future<DocumentSummary> create({
     required String orgId,
-    required Map<String, dynamic> values,
+    required DocumentSummary document,
   }) async {
     final payload = {
-      'id': values['id'] ?? const Uuid().v4(),
+      'id': document.id.isEmpty ? const Uuid().v4() : document.id,
       'org_id': orgId,
-      ...values,
+      ..._mapper.toMap(document),
     };
     final inserted = await _gateway.insert(table: _table, values: payload);
-    return DocumentSummary.fromJson(inserted);
+    return _mapper.fromMap(inserted);
   }
 
-  Future<DocumentSummary> updateDocument({
+  @override
+  Future<DocumentSummary> update({
     required String id,
-    required Map<String, dynamic> values,
+    required DocumentSummary document,
   }) async {
     final updated = await _gateway.update(
       table: _table,
       id: id,
-      values: values,
+      values: _mapper.toMap(document),
     );
-    return DocumentSummary.fromJson(updated);
+    return _mapper.fromMap(updated);
   }
 
-  Future<void> deleteDocument({
+  @override
+  Future<void> delete({
     required String id,
     required String orgId,
   }) {

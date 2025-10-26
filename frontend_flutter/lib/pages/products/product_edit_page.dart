@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:oasis/providers/products_provider.dart';
+import 'package:oasis/modules/products/presentation/providers/products_provider.dart';
 import 'package:oasis/services/supabase_service.dart';
 
 class ProductEditPage extends HookConsumerWidget {

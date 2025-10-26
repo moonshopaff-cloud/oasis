@@ -27,6 +27,37 @@ jobs:
         working-directory: frontend_flutter
         run: flutter analyze --write=analyze-output.txt
 
+      - name: Layer Guards - Check Clean Architecture
+        working-directory: frontend_flutter
+        run: |
+          echo "🔍 Checking Clean Architecture violations..."
+
+          # Domain layer must NOT import Supabase
+          if grep -r "package:supabase_flutter" lib/modules/*/domain/ 2>/dev/null; then
+            echo "❌ VIOLATION: Domain layer imports supabase_flutter"
+            exit 1
+          fi
+
+          # Presentation layer must NOT import Supabase
+          if grep -r "package:supabase_flutter" lib/modules/*/presentation/ 2>/dev/null; then
+            echo "❌ VIOLATION: Presentation layer imports supabase_flutter"
+            exit 1
+          fi
+
+          # Presentation layer must NOT import Data layer directly
+          if grep -r "modules/.*/data/repositories" lib/modules/*/presentation/ 2>/dev/null; then
+            echo "❌ VIOLATION: Presentation layer imports Data layer directly"
+            exit 1
+          fi
+
+          # Presentation layer must NOT import Data mappers
+          if grep -r "modules/.*/data/mappers" lib/modules/*/presentation/ 2>/dev/null; then
+            echo "❌ VIOLATION: Presentation layer imports Data mappers"
+            exit 1
+          fi
+
+          echo "✅ Clean Architecture verified - No violations found"
+
       - name: Run unit tests with coverage
         working-directory: frontend_flutter
         run: flutter test --coverage

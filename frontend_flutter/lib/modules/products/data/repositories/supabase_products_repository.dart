@@ -1,18 +1,26 @@
-import 'package:oasis/modules/products/domain/product_summary.dart';
-import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:uuid/uuid.dart';
 
-class ProductsRepository {
-  ProductsRepository({
+import 'package:oasis/modules/products/data/mappers/product_mapper.dart';
+import 'package:oasis/modules/products/domain/entities/product_summary.dart';
+import 'package:oasis/modules/products/domain/repositories/products_repository.dart';
+import 'package:oasis/modules/shared/data/table_gateway.dart';
+
+class SupabaseProductsRepository implements IProductsRepository {
+  SupabaseProductsRepository({
     TableGateway? gateway,
-  }) : _gateway = gateway ?? SupabaseTableGateway();
+    ProductMapper? mapper,
+  })  : _gateway = gateway ?? SupabaseTableGateway(),
+        _mapper = mapper ?? const ProductMapper();
 
   final TableGateway _gateway;
+  final ProductMapper _mapper;
+
   static const _table = 'products';
 
-  Future<List<ProductSummary>> fetchProducts({
+  @override
+  Future<List<ProductSummary>> list({
     required String orgId,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     if (simulated) {
       return _simulatedProducts;
@@ -32,35 +40,38 @@ class ProductsRepository {
         'stock_quantity',
       ],
     );
-    return rows.map(ProductSummary.fromJson).toList();
+    return rows.map(_mapper.fromMap).toList();
   }
 
-  Future<ProductSummary> createProduct({
+  @override
+  Future<ProductSummary> create({
     required String orgId,
-    required Map<String, dynamic> values,
+    required ProductSummary product,
   }) async {
     final payload = {
-      'id': values['id'] ?? const Uuid().v4(),
+      'id': product.id.isEmpty ? const Uuid().v4() : product.id,
       'org_id': orgId,
-      ...values,
+      ..._mapper.toMap(product),
     };
     final inserted = await _gateway.insert(table: _table, values: payload);
-    return ProductSummary.fromJson(inserted);
+    return _mapper.fromMap(inserted);
   }
 
-  Future<ProductSummary> updateProduct({
+  @override
+  Future<ProductSummary> update({
     required String id,
-    required Map<String, dynamic> values,
+    required ProductSummary product,
   }) async {
     final updated = await _gateway.update(
       table: _table,
       id: id,
-      values: values,
+      values: _mapper.toMap(product),
     );
-    return ProductSummary.fromJson(updated);
+    return _mapper.fromMap(updated);
   }
 
-  Future<void> deleteProduct({
+  @override
+  Future<void> delete({
     required String id,
     required String orgId,
   }) {

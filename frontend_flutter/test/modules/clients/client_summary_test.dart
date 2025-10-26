@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oasis/modules/clients/domain/client_summary.dart';
+import 'package:oasis/modules/clients/data/mappers/client_mapper.dart';
 
 void main() {
-  group('ClientSummary.fromJson', () {
+  const mapper = ClientMapper();
+
+  group('ClientMapper.fromMap', () {
     test('prefers company name when available', () {
-      final client = ClientSummary.fromJson({
+      final client = mapper.fromMap({
         'id': '1',
         'company': 'ACME',
         'first_name': 'Alice',
@@ -19,7 +21,7 @@ void main() {
     });
 
     test('falls back to composed full name then default label', () {
-      final client = ClientSummary.fromJson({
+      final client = mapper.fromMap({
         'id': '2',
         'first_name': 'Jane',
         'last_name': 'Doe',
@@ -27,7 +29,7 @@ void main() {
 
       expect(client.displayName, 'Jane Doe');
 
-      final clientWithoutNames = ClientSummary.fromJson({'id': '3'});
+      final clientWithoutNames = mapper.fromMap({'id': '3'});
       expect(clientWithoutNames.displayName, 'Client');
     });
   });

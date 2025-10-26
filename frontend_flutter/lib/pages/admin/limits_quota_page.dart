@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:oasis/providers/clients_provider.dart';
+import 'package:oasis/modules/clients/presentation/providers/clients_provider.dart';
 import 'package:oasis/providers/documents_provider.dart';
 import 'package:oasis/providers/members_provider.dart';
 import 'package:oasis/providers/organisation_provider.dart';
-import 'package:oasis/providers/products_provider.dart';
+import 'package:oasis/modules/products/presentation/providers/products_provider.dart';
 
 class LimitsQuotaPage extends HookConsumerWidget {
   const LimitsQuotaPage({super.key});

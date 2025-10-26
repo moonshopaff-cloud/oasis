@@ -4,34 +4,40 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:oasis/core/router/guards.dart';
-import 'package:oasis/modules/clients/data/clients_repository.dart';
-import 'package:oasis/modules/clients/domain/client_summary.dart';
-import 'package:oasis/modules/shared/data/table_gateway.dart';
+import 'package:oasis/modules/clients/clients_injection.dart';
+import 'package:oasis/modules/clients/data/mappers/client_mapper.dart';
+import 'package:oasis/modules/clients/data/repositories/supabase_clients_repository.dart';
+import 'package:oasis/modules/clients/domain/entities/client_summary.dart';
+import 'package:oasis/modules/clients/presentation/providers/clients_provider.dart';
 import 'package:oasis/providers/auth_provider.dart';
-import 'package:oasis/providers/clients_provider.dart';
 import 'package:oasis/services/supabase_service.dart';
+import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _MockSupabaseClient extends Mock implements SupabaseClient {}
 
-class _IntegrationClientsRepository extends ClientsRepository {
-  _IntegrationClientsRepository(this.gateway) : super(gateway: gateway);
+class _IntegrationClientsRepository extends SupabaseClientsRepository {
+  _IntegrationClientsRepository(this.gateway)
+      : super(gateway: gateway, mapper: const ClientMapper());
 
   final InMemoryTableGateway gateway;
 
   @override
-  Future<List<ClientSummary>> fetchClients({
+  Future<List<ClientSummary>> list({
     required String orgId,
-    required bool simulated,
+    bool simulated = false,
   }) {
-    return super.fetchClients(orgId: orgId, simulated: false);
+    return super.list(
+      orgId: orgId,
+      simulated: false,
+    );
   }
 }
 
 class _TestApp extends StatelessWidget {
   const _TestApp({required this.repository});
 
-  final ClientsRepository repository;
+  final SupabaseClientsRepository repository;
 
   @override
   Widget build(BuildContext context) {
@@ -133,13 +139,15 @@ class _ClientsScreen extends ConsumerWidget {
               ElevatedButton(
                 key: const Key('add-client'),
                 onPressed: () async {
-                  await ref.read(clientsRepositoryProvider).createClient(
+                  final repo = ref.read(clientsRepositoryProvider);
+                  await repo.create(
                     orgId: auth?.orgId ?? 'tenant-test',
-                    values: {
-                      'company': 'Integration Client',
-                      'email': 'integration@oasis.test',
-                      'type': 'b2b',
-                    },
+                    client: const ClientSummary(
+                      id: 'integration-client',
+                      displayName: 'Integration Client',
+                      email: 'integration@oasis.test',
+                      type: 'b2b',
+                    ),
                   );
                   ref.invalidate(clientsProvider);
                 },
@@ -158,9 +166,7 @@ class _ClientsScreen extends ConsumerWidget {
                         key: ValueKey('delete-${client.id}'),
                         icon: const Icon(Icons.delete_outline),
                         onPressed: () async {
-                          await ref
-                              .read(clientsRepositoryProvider)
-                              .deleteClient(
+                          await ref.read(clientsRepositoryProvider).delete(
                                 id: client.id,
                                 orgId: auth?.orgId ?? 'tenant-test',
                               );
@@ -234,7 +240,7 @@ void main() {
     await tester.tap(find.byKey(const Key('add-client')));
     await tester.pumpAndSettle();
 
-    final clientsAfterCreate = await repository.fetchClients(
+    final clientsAfterCreate = await repository.list(
       orgId: 'simulated-org',
       simulated: false,
     );
@@ -249,7 +255,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey('delete-${createdClient.id}')));
     await tester.pumpAndSettle();
 
-    final clientsAfterDelete = await repository.fetchClients(
+    final clientsAfterDelete = await repository.list(
       orgId: 'simulated-org',
       simulated: false,
     );

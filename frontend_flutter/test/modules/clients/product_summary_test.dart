@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oasis/modules/products/domain/product_summary.dart';
+import 'package:oasis/modules/products/domain/entities/product_summary.dart';
 
 void main() {
   test('ProductSummary.fromJson maps optional fields safely', () {

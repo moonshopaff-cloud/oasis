@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:oasis/modules/products/data/products_repository.dart';
-import 'package:oasis/modules/products/domain/product_summary.dart';
+import 'package:oasis/modules/products/data/repositories/supabase_products_repository.dart';
+import 'package:oasis/modules/products/domain/entities/product_summary.dart';
+import 'package:oasis/modules/products/products_injection.dart';
 import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:oasis/providers/auth_provider.dart';
-import 'package:oasis/providers/products_provider.dart';
+import 'package:oasis/modules/products/presentation/providers/products_provider.dart';
 import 'package:oasis/services/supabase_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,7 +18,7 @@ class _FakeAuthController extends AuthController {
   }
 }
 
-class _FakeProductsRepository extends ProductsRepository {
+class _FakeProductsRepository extends SupabaseProductsRepository {
   _FakeProductsRepository(this._results)
       : super(gateway: InMemoryTableGateway());
 
@@ -25,9 +26,9 @@ class _FakeProductsRepository extends ProductsRepository {
   String? lastOrgId;
 
   @override
-  Future<List<ProductSummary>> fetchProducts({
+  Future<List<ProductSummary>> list({
     required String orgId,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     lastOrgId = orgId;
     return _results;

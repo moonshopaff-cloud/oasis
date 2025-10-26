@@ -1,18 +1,26 @@
-import 'package:oasis/modules/clients/domain/client_summary.dart';
-import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:uuid/uuid.dart';
 
-class ClientsRepository {
-  ClientsRepository({
+import 'package:oasis/modules/clients/data/mappers/client_mapper.dart';
+import 'package:oasis/modules/clients/domain/entities/client_summary.dart';
+import 'package:oasis/modules/clients/domain/repositories/clients_repository.dart';
+import 'package:oasis/modules/shared/data/table_gateway.dart';
+
+class SupabaseClientsRepository implements IClientsRepository {
+  SupabaseClientsRepository({
     TableGateway? gateway,
-  }) : _gateway = gateway ?? SupabaseTableGateway();
+    ClientMapper? mapper,
+  })  : _gateway = gateway ?? SupabaseTableGateway(),
+        _mapper = mapper ?? const ClientMapper();
 
   final TableGateway _gateway;
+  final ClientMapper _mapper;
+
   static const _table = 'clients';
 
-  Future<List<ClientSummary>> fetchClients({
+  @override
+  Future<List<ClientSummary>> list({
     required String orgId,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     if (simulated) {
       return _simulatedClients;
@@ -30,38 +38,38 @@ class ClientsRepository {
         'type',
       ],
     );
-    return rows.map(ClientSummary.fromJson).toList();
+    return rows.map(_mapper.fromMap).toList();
   }
 
-  Future<ClientSummary> createClient({
+  @override
+  Future<ClientSummary> create({
     required String orgId,
-    required Map<String, dynamic> values,
+    required ClientSummary client,
   }) async {
     final payload = {
-      'id': values['id'] ?? const Uuid().v4(),
+      'id': client.id.isEmpty ? const Uuid().v4() : client.id,
       'org_id': orgId,
-      ...values,
+      ..._mapper.toMap(client),
     };
     final inserted = await _gateway.insert(table: _table, values: payload);
-    return ClientSummary.fromJson(inserted);
+    return _mapper.fromMap(inserted);
   }
 
-  Future<ClientSummary> updateClient({
+  @override
+  Future<ClientSummary> update({
     required String id,
-    required Map<String, dynamic> values,
+    required ClientSummary client,
   }) async {
     final updated = await _gateway.update(
       table: _table,
       id: id,
-      values: values,
+      values: _mapper.toMap(client),
     );
-    return ClientSummary.fromJson(updated);
+    return _mapper.fromMap(updated);
   }
 
-  Future<void> deleteClient({
-    required String id,
-    required String orgId,
-  }) {
+  @override
+  Future<void> delete({required String id, required String orgId}) {
     return _gateway.delete(table: _table, id: id, orgId: orgId);
   }
 

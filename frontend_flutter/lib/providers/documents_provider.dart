@@ -1,26 +1,18 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:oasis/modules/accounting/data/invoices_repository.dart';
-import 'package:oasis/modules/accounting/domain/document_summary.dart';
-import 'package:oasis/providers/auth_provider.dart';
-import 'package:oasis/services/supabase_service.dart';
+import 'package:oasis/modules/accounting/domain/entities/document_summary.dart';
+import 'package:oasis/modules/accounting/presentation/providers/invoices_provider.dart';
+
+export 'package:oasis/modules/accounting/accounting_injection.dart'
+    show invoicesRepositoryProvider;
+export 'package:oasis/modules/accounting/presentation/providers/invoices_provider.dart'
+    show invoicesProvider;
 
 enum DocumentTypeFilter { quote, order, invoice }
 
-final invoicesRepositoryProvider = Provider<InvoicesRepository>((ref) {
-  return InvoicesRepository();
-});
-
+/// Legacy provider that wraps the new accounting module provider
+/// Kept for backward compatibility with existing pages
 final documentsProvider = FutureProvider.family
     .autoDispose<List<DocumentSummary>, DocumentTypeFilter>((ref, type) async {
-  final auth = ref.watch(authControllerProvider);
-  if (auth == null) return const [];
-
-  if (auth.orgId == null) return const [];
-
-  final repository = ref.watch(invoicesRepositoryProvider);
-  return repository.fetchDocuments(
-    orgId: auth.orgId!,
-    docType: type.name,
-    simulated: SupabaseService.isSimulated,
-  );
+  // Use the new invoicesProvider from accounting module
+  return ref.watch(invoicesProvider(type.name).future);
 });

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:oasis/providers/clients_provider.dart';
+import 'package:oasis/modules/clients/presentation/providers/clients_provider.dart';
 import 'package:oasis/providers/favorites_provider.dart';
 import 'package:oasis/router/app_routes.dart';
 

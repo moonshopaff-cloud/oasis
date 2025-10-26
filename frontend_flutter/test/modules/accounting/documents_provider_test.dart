@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:oasis/modules/accounting/data/invoices_repository.dart';
-import 'package:oasis/modules/accounting/domain/document_summary.dart';
+import 'package:oasis/modules/accounting/data/repositories/supabase_invoices_repository.dart';
+import 'package:oasis/modules/accounting/domain/entities/document_summary.dart';
 import 'package:oasis/modules/shared/data/table_gateway.dart';
 import 'package:oasis/providers/auth_provider.dart';
 import 'package:oasis/providers/documents_provider.dart';
@@ -17,7 +17,7 @@ class _FakeAuthController extends AuthController {
   }
 }
 
-class _FakeInvoicesRepository extends InvoicesRepository {
+class _FakeInvoicesRepository extends SupabaseInvoicesRepository {
   _FakeInvoicesRepository(this._results)
       : super(gateway: InMemoryTableGateway());
 
@@ -25,10 +25,10 @@ class _FakeInvoicesRepository extends InvoicesRepository {
   String? lastDocType;
 
   @override
-  Future<List<DocumentSummary>> fetchDocuments({
+  Future<List<DocumentSummary>> list({
     required String orgId,
     required String docType,
-    required bool simulated,
+    bool simulated = false,
   }) async {
     lastDocType = docType;
     return _results;
