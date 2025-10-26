@@ -38,6 +38,7 @@ class AppRoutePath {
   static const rgpdStatus = '/rgpd/status';
   static const adminAudit = '/admin/audit';
   static const adminLogs = '/admin/logs';
+  static const adminApiKeys = '/admin/api-keys';
   static const adminLimits = '/admin/limits';
   static const adminMarketplace = '/admin/marketplace';
   static const adminDashboard = '/admin/dashboard';

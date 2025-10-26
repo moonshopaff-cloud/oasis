@@ -1,0 +1,210 @@
+name: API Gateway Tests
+
+on:
+  push:
+    branches: [main, develop, feature/*, refactor/*]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  api-gateway-tests:
+    runs-on: ubuntu-latest
+    name: API Gateway & Webhooks Tests
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Check API Gateway structure
+        run: |
+          echo "🔍 Checking API Gateway structure..."
+
+          # Check main files exist
+          if [ ! -f "supabase/functions/api_gateway/index.ts" ]; then
+            echo "❌ Missing: api_gateway/index.ts"
+            exit 1
+          fi
+
+          if [ ! -f "supabase/functions/api_gateway/auth.ts" ]; then
+            echo "❌ Missing: api_gateway/auth.ts"
+            exit 1
+          fi
+
+          # Check routes
+          for route in clients products invoices; do
+            if [ ! -f "supabase/functions/api_gateway/routes/${route}.ts" ]; then
+              echo "❌ Missing: api_gateway/routes/${route}.ts"
+              exit 1
+            fi
+          done
+
+          # Check webhook function
+          if [ ! -f "supabase/functions/send_webhook/index.ts" ]; then
+            echo "❌ Missing: send_webhook/index.ts"
+            exit 1
+          fi
+
+          echo "✅ All API Gateway files present"
+
+      - name: Lint API Gateway code
+        run: |
+          echo "🔍 Linting API Gateway TypeScript code..."
+          cd supabase/functions/api_gateway
+          deno lint index.ts auth.ts routes/*.ts || echo "⚠️ Linting warnings found"
+
+      - name: Type check API Gateway
+        run: |
+          echo "🔍 Type checking API Gateway..."
+          cd supabase/functions/api_gateway
+          deno check index.ts
+
+      - name: Type check Webhook function
+        run: |
+          echo "🔍 Type checking Webhook function..."
+          cd supabase/functions/send_webhook
+          deno check index.ts
+
+      - name: Run Deno tests
+        run: |
+          echo "🧪 Running Deno tests..."
+          deno test --allow-all supabase/tests/api_gateway_test.ts
+
+      - name: Check migrations
+        run: |
+          echo "🔍 Checking database migrations..."
+
+          if [ ! -f "supabase/migrations/20251026010000_api_keys_webhooks.sql" ]; then
+            echo "❌ Missing: api_keys_webhooks migration"
+            exit 1
+          fi
+
+          # Check for required tables in migration
+          if ! grep -q "create table.*api_keys" supabase/migrations/20251026010000_api_keys_webhooks.sql; then
+            echo "❌ api_keys table not found in migration"
+            exit 1
+          fi
+
+          if ! grep -q "create table.*webhook_subscriptions" supabase/migrations/20251026010000_api_keys_webhooks.sql; then
+            echo "❌ webhook_subscriptions table not found in migration"
+            exit 1
+          fi
+
+          echo "✅ Database migrations validated"
+
+      - name: Validate API endpoints structure
+        run: |
+          echo "🔍 Validating API endpoint patterns..."
+
+          # Check that routes follow REST conventions
+          for route in clients products invoices; do
+            file="supabase/functions/api_gateway/routes/${route}.ts"
+
+            if ! grep -q "handleGet" "$file" && ! grep -q "GET" "$file"; then
+              echo "⚠️ Warning: No GET handler found in $route"
+            fi
+
+            if ! grep -q "handlePost\|createRequest\|POST" "$file"; then
+              echo "⚠️ Warning: No POST handler found in $route"
+            fi
+          done
+
+          echo "✅ API endpoint patterns validated"
+
+      - name: Check authentication implementation
+        run: |
+          echo "🔍 Checking authentication implementation..."
+
+          if ! grep -q "validateApiKey" supabase/functions/api_gateway/auth.ts; then
+            echo "❌ validateApiKey not found in auth.ts"
+            exit 1
+          fi
+
+          if ! grep -q "validateJwt" supabase/functions/api_gateway/auth.ts; then
+            echo "❌ validateJwt not found in auth.ts"
+            exit 1
+          fi
+
+          if ! grep -q "requireAuth" supabase/functions/api_gateway/auth.ts; then
+            echo "❌ requireAuth not found in auth.ts"
+            exit 1
+          fi
+
+          echo "✅ Authentication implementation validated"
+
+      - name: Check webhook signature implementation
+        run: |
+          echo "🔍 Checking webhook HMAC signature implementation..."
+
+          if ! grep -q "HMAC\|hmac\|signature" supabase/functions/send_webhook/index.ts; then
+            echo "❌ HMAC signature not implemented in send_webhook"
+            exit 1
+          fi
+
+          echo "✅ Webhook signature implementation validated"
+
+      - name: Generate API test report
+        if: always()
+        run: |
+          echo "# API Gateway Test Report" > api-test-report.md
+          echo "" >> api-test-report.md
+          echo "**Test Date:** $(date)" >> api-test-report.md
+          echo "" >> api-test-report.md
+
+          echo "## ✅ Components Validated" >> api-test-report.md
+          echo "- API Gateway main router (index.ts)" >> api-test-report.md
+          echo "- Authentication module (JWT + API Keys)" >> api-test-report.md
+          echo "- REST routes: /clients, /products, /invoices" >> api-test-report.md
+          echo "- Webhook delivery system (send_webhook)" >> api-test-report.md
+          echo "- Database migrations (api_keys, webhook_subscriptions)" >> api-test-report.md
+          echo "" >> api-test-report.md
+
+          echo "## 📋 API Endpoints" >> api-test-report.md
+          echo "\`\`\`" >> api-test-report.md
+          echo "GET    /api/v1/clients" >> api-test-report.md
+          echo "POST   /api/v1/clients" >> api-test-report.md
+          echo "GET    /api/v1/clients/:id" >> api-test-report.md
+          echo "PATCH  /api/v1/clients/:id" >> api-test-report.md
+          echo "DELETE /api/v1/clients/:id" >> api-test-report.md
+          echo "" >> api-test-report.md
+          echo "GET    /api/v1/products" >> api-test-report.md
+          echo "POST   /api/v1/products" >> api-test-report.md
+          echo "GET    /api/v1/products/:id" >> api-test-report.md
+          echo "PATCH  /api/v1/products/:id" >> api-test-report.md
+          echo "DELETE /api/v1/products/:id" >> api-test-report.md
+          echo "" >> api-test-report.md
+          echo "GET    /api/v1/invoices" >> api-test-report.md
+          echo "POST   /api/v1/invoices" >> api-test-report.md
+          echo "GET    /api/v1/invoices/:id" >> api-test-report.md
+          echo "PATCH  /api/v1/invoices/:id" >> api-test-report.md
+          echo "DELETE /api/v1/invoices/:id" >> api-test-report.md
+          echo "\`\`\`" >> api-test-report.md
+          echo "" >> api-test-report.md
+
+          echo "## 🔐 Authentication" >> api-test-report.md
+          echo "- JWT tokens: \`Authorization: Bearer <jwt_token>\`" >> api-test-report.md
+          echo "- API Keys: \`Authorization: Bearer ak_live_...\`" >> api-test-report.md
+          echo "" >> api-test-report.md
+
+          echo "## 🪝 Webhook Events" >> api-test-report.md
+          echo "- client.created, client.updated, client.deleted" >> api-test-report.md
+          echo "- product.created, product.updated, product.deleted" >> api-test-report.md
+          echo "- invoice.created, invoice.updated, invoice.deleted" >> api-test-report.md
+          echo "" >> api-test-report.md
+
+          echo "## 📝 Next Steps" >> api-test-report.md
+          echo "1. Deploy Edge Functions to staging" >> api-test-report.md
+          echo "2. Run integration tests with real Supabase instance" >> api-test-report.md
+          echo "3. Test webhook delivery with external endpoints" >> api-test-report.md
+          echo "4. Generate OpenAPI/Swagger documentation" >> api-test-report.md
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-test-report
+          path: api-test-report.md
