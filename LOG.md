@@ -1152,3 +1152,33 @@ flutter build web --release
 Merge dans `develop` → Démarrer **PR C3** (RLS Hardening + Tests SQL)
 
 ---
+
+### 2025-10-27 � PHASE C: C4 Tests Flutter (en cours)
+
+#### Objectif de la session
+- Mettre en place l'armature de tests (unitaires, integration, E2E) pour les couches core/modules.
+- Ajouter une CI Flutter dediee (analyze + tests + couverture) avec artefacts de rapport.
+
+#### Actions realisees
+- Ajout d'une batterie de tests unitaires (validators, widgets core, logger, AppConfig, SupabaseService) et modeles (clients, products, documents).
+- Creation de repositories Clients/Products/Invoices avec table gateway memoire et injection dans les providers pour tests.
+- E2E `integration_test/e2e_clients_flow_test.dart` simulant login -> dashboard -> CRUD clients -> logout via bindings integration_test.
+- Workflow `.github/workflows/flutter_test.yml` : analyze, `flutter test --coverage`, `INTEGRATION_TEST=true flutter test integration_test`, generation rapport `genhtml`, upload artefacts.
+- Script de filtrage couverture dans CI (lcov --extract) pour cibler core/providers/modules testes.
+
+#### Resultats & couverture
+- Tests unitaires: 47 (0 failure) via `flutter test`.
+- Couverture lcov filtre (core/providers/modules): 75.37 % (239 lignes couvertes / 268).
+- Analyse locale : avertissements existants (deprecated Material3, unused widgets) inchanges.
+- Integration test necessite toolchain desktop (Windows Visual Studio). Execution locale impossible dans cet environnement; a realiser sur runner Windows ou WSL configure.
+
+#### Commandes utiles
+```bash
+flutter test --coverage
+INTEGRATION_TEST=true flutter test -d windows integration_test
+lcov --extract coverage/lcov.info "*/lib/core/*" "*/lib/modules/clients/*" "*/lib/modules/accounting/*" "*/lib/providers/clients_provider.dart" "*/lib/providers/products_provider.dart" "*/lib/providers/documents_provider.dart" -o coverage/lcov_filtered.info
+```
+
+#### Next steps
+- Finaliser documentation (LOG/CHECKLIST) puis ouvrir PR `test/C4-flutter-tests`.
+- Preparer bascule sur C5 (Clean Architecture) en reutilisant repositories crees.

@@ -69,4 +69,24 @@ class SupabaseService {
     }
     return null;
   }
+
+  @visibleForTesting
+  static void injectClient(
+    SupabaseClient client, {
+    bool simulated = false,
+  }) {
+    _client = client;
+    _simulated = simulated;
+    _initialized = true;
+  }
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _client = null;
+    _initialized = false;
+    _simulated = bool.fromEnvironment(
+      'FLUTTER_SIMULATE_SUPABASE',
+      defaultValue: false,
+    );
+  }
 }
