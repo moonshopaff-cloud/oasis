@@ -1,0 +1,29 @@
+name: AI Edge Functions tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ai-tests:
+    runs-on: ubuntu-latest
+    if: ${{ vars.AI_DISABLED != 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+
+      - name: Lint
+        run: deno lint supabase/functions/ai_*
+
+      - name: Test
+        run: deno test -A supabase/functions/ai_*
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "AI tests finished." >> $GITHUB_STEP_SUMMARY
