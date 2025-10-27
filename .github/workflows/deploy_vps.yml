@@ -1,4 +1,35 @@
 name: Deploy to VPS
+on:
+  push:
+    branches: [ "main" ]
+  push:
+    tags: [ "v*" ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      WORKDIR: ${{ secrets.VPS_WORKDIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup SSH
+        run: |
+          echo "$SSH_KEY" > id_rsa
+          chmod 600 id_rsa
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+      - name: Rsync repo
+        run: rsync -az --delete -e "ssh -i id_rsa" ./ "$VPS_USER@$VPS_HOST:${WORKDIR:-/opt/oasis}/"
+      - name: Compose pull & up
+        run: ssh -i id_rsa "$VPS_USER@$VPS_HOST" "cd ${WORKDIR:-/opt/oasis} && docker compose pull && docker compose up -d"
+      - name: Reload Caddy & health check
+        run: |
+          ssh -i id_rsa "$VPS_USER@$VPS_HOST" "sudo systemctl reload caddy || true"
+          curl -fL https://app.oasis.tld || (echo 'app health failed' && exit 1)
+          curl -fL https://api.oasis.tld || (echo 'api health failed' && exit 1)
+name: Deploy to VPS
 
 on:
   push:

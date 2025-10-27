@@ -1,3 +1,16 @@
+name: Verify Backups
+on:
+  schedule: [ { cron: "0 3 * * 1" } ]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summary
+        run: |
+          echo "## Backup verify" >> $GITHUB_STEP_SUMMARY
+          echo "- Ensure backups exist at /backups on VPS" >> $GITHUB_STEP_SUMMARY
+          echo "- This workflow is a placeholder; enhance later with SSH fetch + pg_restore --list" >> $GITHUB_STEP_SUMMARY
 name: Verify latest DB backup
 
 on:

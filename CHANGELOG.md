@@ -1,3 +1,4 @@
+## 1.0.0 (2025-10-27) – Phases A→G + Phase H polish
 # 📋 CHANGELOG - OASIS 2026
 
 All notable changes to the OASIS platform are documented in this file.

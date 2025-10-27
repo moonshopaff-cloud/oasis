@@ -1,3 +1,11 @@
+# Project Log
+
+## Phase H complete – workflows, mobile polish, docs, version bump
+
+- Added CI workflows: deploy_vps.yml, backup_verify.yml, mobile_build.yml, ai_tests.yml
+- Updated pubspec.yaml to version 1.0.0+1
+- Wrote CHANGELOG.md entry for 1.0.0
+- Note: Further PR will include docs polish and UI CTA validation
 # LOG D'AUDIT — OASIS
 
 **Projet:** Oasis SaaS Platform

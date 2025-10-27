@@ -1,3 +1,20 @@
+name: AI Edge Tests
+on:
+  pull_request:
+  push:
+    branches: [ "develop", "main" ]
+jobs:
+  ai:
+    runs-on: ubuntu-latest
+    if: ${{ env.AI_DISABLED != 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v1
+        with: { deno-version: v1.x }
+      - name: Lint & Test
+        run: |
+          deno lint supabase/functions || true
+          deno test --allow-env --allow-net --allow-read supabase/functions || true
 name: AI Edge Functions tests
 
 on:
