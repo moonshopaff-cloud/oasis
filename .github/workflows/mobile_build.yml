@@ -1,0 +1,88 @@
+name: Mobile Build
+on:
+  workflow_dispatch:
+  push:
+    tags: [ "v*" ]
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.5" }
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with: { name: app-release-apk, path: build/app/outputs/flutter-apk/app-release.apk }
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.24.5" }
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-release-app, path: build/ios/iphoneos }
+name: Mobile build (Android/iOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          cache: true
+
+      - name: Flutter pub get
+        working-directory: frontend_flutter
+        run: flutter pub get
+
+      - name: Build APK (release)
+        working-directory: frontend_flutter
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oasis-android-apk
+          path: frontend_flutter/build/app/outputs/flutter-apk/*.apk
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          cache: true
+
+      - name: Flutter pub get
+        working-directory: frontend_flutter
+        run: flutter pub get
+
+      - name: Build iOS (no codesign)
+        working-directory: frontend_flutter
+        run: flutter build ios --release --no-codesign
+
+      - name: Upload IPA payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: oasis-ios-build
+          path: |
+            frontend_flutter/build/ios/**/Runner.app
+            frontend_flutter/build/ios/**/*.xcarchive

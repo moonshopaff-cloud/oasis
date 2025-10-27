@@ -1,3 +1,4 @@
+## 1.0.0 (2025-10-27) – Phases A→G + Phase H polish
 # 📋 CHANGELOG - OASIS 2026
 
 All notable changes to the OASIS platform are documented in this file.
@@ -6,6 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+
+## [1.0.0] - 2025-10-27 - Phase H: Final Polish
+
+### Added
+- CI/CD: 4 workflows (VPS deploy, backup verify, mobile build, AI tests)
+- Mobile polish: launcher icons and splash configuration; About page CTA to downloads
+- SEO: localized meta tags, hreflang, CSP tightened; sitemap/robots validated
+- Documentation: ARCHITECTURE, DEPLOYMENT, BILLING_SETUP, MOBILE_BUILD, OPEN_SOURCE_POLICY; README updated
+
+### Changed
+- Version bump to 1.0.0+1 in `frontend_flutter/pubspec.yaml`
+- Web index language set to `fr`, with alternate locales EN/ES
+
+### Fixed
+- Misc accessibility warnings in web shell
+
+### Notes
+- Billing remains disabled by default (BILLING_ENABLED=false)
+- RLS policies must be re-enabled and audited before internet exposure
 
 ## [2026.1.0] - 2025-01-24 - PUBLIC LAUNCH 🚀
 
