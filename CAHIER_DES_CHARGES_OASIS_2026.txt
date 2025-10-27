@@ -1,0 +1,1083 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    CAHIER DES CHARGES COMPLET
+                         OASIS 2026 - v1.0.0
+                    Plateforme SaaS Modulaire & IA
+═══════════════════════════════════════════════════════════════════════════════
+
+Date de création: 25 octobre 2025
+Dernière mise à jour: 27 octobre 2025
+Version du document: 2.0
+Statut: Production Ready
+
+═══════════════════════════════════════════════════════════════════════════════
+TABLE DES MATIÈRES
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PRÉSENTATION GÉNÉRALE
+   1.1. Vision et objectifs
+   1.2. Public cible
+   1.3. Proposition de valeur unique
+
+2. ARCHITECTURE TECHNIQUE
+   2.1. Stack technologique
+   2.2. Infrastructure
+   2.3. Base de données
+   2.4. Services IA
+   2.5. API et intégrations
+
+3. MODULES FONCTIONNELS
+   3.1. Modules Core (5 modules gratuits)
+   3.2. Modules Business (47 modules payants)
+   3.3. Modules IA (2 skills)
+   3.4. Modules verticaux (3 packs)
+
+4. SYSTÈME D'AUTHENTIFICATION & AUTORISATION
+   4.1. Gestion des utilisateurs
+   4.2. Organisations multi-tenant
+   4.3. Rôles et permissions (RBAC)
+   4.4. Row Level Security (RLS)
+
+5. MODÈLE TARIFAIRE
+   5.1. Plans d'abonnement (6 tiers)
+   5.2. Quotas et limitations
+   5.3. Système de paiement (Stripe)
+   5.4. Facturation automatique
+
+6. INTELLIGENCE ARTIFICIELLE
+   6.1. Service IA local (CPU-only)
+   6.2. 13 Agents autonomes
+   6.3. RAG (Retrieval Augmented Generation)
+   6.4. Système de quotas IA
+
+7. INTERFACES UTILISATEUR
+   7.1. Application web Flutter
+   7.2. Pages et navigation
+   7.3. Responsive design
+   7.4. Internationalisation (i18n)
+
+8. SÉCURITÉ & CONFORMITÉ
+   8.1. Chiffrement des données
+   8.2. RGPD et confidentialité
+   8.3. Audit trail
+   8.4. Politiques de sauvegarde
+
+9. DÉPLOIEMENT & DEVOPS
+   9.1. Environnements (dev/staging/prod)
+   9.2. CI/CD avec GitHub Actions
+   9.3. Containerisation Docker
+   9.4. Monitoring et alertes
+
+10. ROADMAP & ÉVOLUTIONS
+    10.1. Phase A à G (réalisées)
+    10.2. Phase H (finalisation v1.0.0)
+    10.3. Évolutions futures
+
+═══════════════════════════════════════════════════════════════════════════════
+1. PRÉSENTATION GÉNÉRALE
+═══════════════════════════════════════════════════════════════════════════════
+
+1.1. VISION ET OBJECTIFS
+-------------------------
+
+OASIS 2026 est une plateforme SaaS modulaire open-source qui combine:
+- Un back-office complet pour PME/TPE
+- Des modules métiers à la carte (CRM, Stock, Compta, RH, etc.)
+- Une intelligence artificielle locale (CPU-only) intégrée
+- Un système multi-tenant sécurisé
+- Une architecture évolutive et maintenable
+
+OBJECTIFS PRINCIPAUX:
+✓ Offrir une alternative open-source aux solutions propriétaires (Odoo, Zoho)
+✓ Permettre l'activation de modules à la demande sans migration
+✓ Intégrer l'IA de manière native pour automatiser les tâches
+✓ Garantir la souveraineté des données (hébergement local possible)
+✓ Maintenir un coût accessible (freemium + plans modulaires)
+
+1.2. PUBLIC CIBLE
+------------------
+
+SEGMENTS:
+- TPE (1-5 employés): Plan Core/Starter gratuit ou 18€/mois
+- PME (5-50 employés): Plan Business 47€/mois ou Pro 71€/mois  
+- Grandes entreprises (50-500 employés): Plan Corporate 107€/mois
+- Groupes/Franchises (500+ employés): Plan Dedicated 155€/mois + infra dédiée
+
+SECTEURS:
+✓ Commerce de détail (POS, inventory, catalog)
+✓ Restauration/Hôtellerie (menu, tables, reservations, kds)
+✓ E-commerce (integrations woocommerce, shopify)
+✓ Services B2B (CRM, projects, invoicing)
+✓ Industrie (warehouses, purchase orders, suppliers)
+
+1.3. PROPOSITION DE VALEUR UNIQUE
+----------------------------------
+
+DIFFÉRENCIATEURS CLÉS:
+
+1) MODULARITÉ TOTALE
+   - 49 modules disponibles (5 gratuits + 44 payants)
+   - Activation/désactivation à chaud sans redémarrage
+   - Pas de migration de données requise
+   - Tarification au module (12€/mois) ou en pack (6 modules = 50€)
+
+2) IA INTÉGRÉE NATIVEMENT
+   - 13 agents IA autonomes (Copilot, Watchdog, RAG, etc.)
+   - Modèles locaux CPU-only (souveraineté)
+   - Génération de contenu, résumé, classification, extraction
+   - Quotas IA par plan (1000 à 2M tokens/mois)
+
+3) OPEN-SOURCE & SOUVERAIN
+   - Code source disponible sous licence MIT
+   - Déploiement on-premise possible (VPS 4GB minimum)
+   - Aucune dépendance cloud propriétaire obligatoire
+   - Support communautaire + plans avec support premium
+
+4) MULTI-TENANT NATIF
+   - Isolation complète des données par organisation
+   - Row Level Security (RLS) au niveau PostgreSQL
+   - Gestion des membres et rôles granulaires
+   - Quotas et limitations par organisation
+
+5) COMPLIANCE EUROPÉENNE
+   - RGPD by design (export/suppression données)
+   - Stockage données en Europe (au choix du client)
+   - Chiffrement AES-256 des données sensibles
+   - Audit trail complet de toutes les actions
+
+═══════════════════════════════════════════════════════════════════════════════
+2. ARCHITECTURE TECHNIQUE
+═══════════════════════════════════════════════════════════════════════════════
+
+2.1. STACK TECHNOLOGIQUE
+-------------------------
+
+FRONTEND:
+- Framework: Flutter 3.24+ (Web + Mobile)
+- Langage: Dart 3.2+
+- State management: Riverpod 2.6.1 + Hooks
+- Routing: go_router 14.1.4
+- UI: Material Design 3
+- Internationalisation: flutter_localizations + intl
+
+BACKEND:
+- BaaS: Supabase OSS (auto-hébergé)
+- Base de données: PostgreSQL 17
+- Auth: Supabase Auth (JWT)
+- Storage: Supabase Storage (S3-compatible)
+- Realtime: Supabase Realtime (WebSocket)
+- Edge Functions: Deno runtime
+
+INTELLIGENCE ARTIFICIELLE:
+- Framework: FastAPI (Python 3.11+)
+- LLM: llama.cpp (CPU-only, modèles GGUF)
+- Embeddings: sentence-transformers (all-MiniLM-L6-v2)
+- Vector DB: FAISS (indexation locale)
+- Agents: Architecture event-driven custom
+
+INFRASTRUCTURE:
+- Containerisation: Docker + Docker Compose
+- Reverse proxy: Caddy 2.x (HTTPS auto)
+- CI/CD: GitHub Actions
+- Monitoring: Logs structurés + health checks
+- Backups: Scripts automatisés + chiffrement AES-256
+
+2.2. INFRASTRUCTURE
+--------------------
+
+ARCHITECTURE DÉPLOIEMENT:
+
+┌─────────────────────────────────────────────────────────────────┐
+│                         INTERNET                                 │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+                         ▼
+                 ┌───────────────┐
+                 │  Caddy Proxy  │  Port 80/443 (HTTPS auto)
+                 └───────┬───────┘
+                         │
+         ┌───────────────┼───────────────┐
+         │               │               │
+         ▼               ▼               ▼
+  ┌──────────┐   ┌──────────┐   ┌──────────┐
+  │  Flutter │   │ Supabase │   │ AI Service│
+  │   Web    │   │   API    │   │  FastAPI │
+  │ (Static) │   │ Port 8000│   │ Port 8085│
+  └──────────┘   └────┬─────┘   └──────────┘
+                      │
+                      ▼
+              ┌──────────────┐
+              │ PostgreSQL 17│
+              │  Port 54322  │
+              └──────────────┘
+
+ENVIRONNEMENTS:
+
+1) LOCAL DEVELOPMENT:
+   - Supabase CLI: supabase start (port 54322)
+   - Flutter: flutter run -d chrome (hot reload)
+   - AI Service: uvicorn app:app --reload (port 8085)
+   - Variables: .env.local avec clés de test
+
+2) STAGING:
+   - VPS 2GB minimum
+   - Docker Compose: 3 conteneurs (supabase, flutter, ai)
+   - Base de données: PostgreSQL cloud ou conteneur
+   - URL: https://staging.example.com
+   - Variables: Secrets GitHub ou fichier .env.staging
+
+3) PRODUCTION:
+   - VPS 4GB minimum (8GB recommandé)
+   - Docker Compose orchestré
+   - PostgreSQL: Conteneur avec volumes persistants
+   - Backups automatiques quotidiens
+   - URL: https://app.example.com
+   - Variables: Secrets chiffrés (Vault ou GitHub Secrets)
+
+SPÉCIFICATIONS SERVEUR MINIMUM:
+- CPU: 2 vCPUs
+- RAM: 4 GB
+- Stockage: 50 GB SSD
+- Bande passante: 2 TB/mois
+- OS: Ubuntu 22.04 LTS ou Debian 12
+
+2.3. BASE DE DONNÉES
+--------------------
+
+POSTGRESQL 17 - SCHEMA COMPLET:
+
+NOMBRE DE TABLES: 68+ tables publiques
+
+TABLES PRINCIPALES:
+
+1) AUTHENTIFICATION & ORGANISATIONS (8 tables)
+   - auth.users (géré par Supabase Auth)
+   - organisations (id, name, plan, quotas)
+   - org_members (user_id, org_id, role, status)
+   - users_profiles (user_id, display_name, locale)
+   - user_consents (RGPD: user_id, consent_type, is_consented)
+   - org_ai_quota (org_id, monthly_limit, used_tokens)
+   - ai_calls_log (org_id, user_id, prompt, tokens, cost)
+   - audit_trail (org_id, user_id, action, entity, timestamp)
+
+2) MODULES & MARKETPLACE (5 tables)
+   - modules (id, code, name, kind, price_cents)
+   - modules_catalog (49 modules avec metadata)
+   - modules_registry (key, label, category, is_freemium)
+   - org_modules (org_id, module_id, status, activated_at)
+   - modules_cart (org_id, items[], created_at)
+
+3) BUSINESS CORE (10 tables)
+   - clients (org_id, name, email, phone, type, tags)
+   - products (org_id, name, price, stock, sku, vat_rate)
+   - product_media (product_id, url, type, position)
+   - documents (org_id, doc_type, number, client_id, total, status)
+   - document_lines (document_id, product_id, qty, price, vat)
+   - invoices (org_id, invoice_number, total, status, due_date)
+   - invoice_counters (org_id, year, next_seq)
+   - notifications_log (org_id, type, recipient, status)
+   - exports_log (org_id, export_type, format, status, url)
+   - storage_usage (org_id, bucket, usage_mb, limit_mb)
+
+4) MODULES MÉTIERS (41+ tables)
+   - mod_accounting (comptabilité)
+   - mod_inventory (stocks)
+   - mod_warehouses (entrepôts)
+   - mod_suppliers (fournisseurs)
+   - mod_purchase_orders (bons d'achat)
+   - mod_hr_directory (annuaire RH)
+   - mod_payroll_basic (paie basique)
+   - mod_menu (menu restaurant)
+   - mod_tables (service en salle)
+   - mod_reservations (réservations)
+   - mod_kds (kitchen display)
+   - mod_ai_copilot (copilot IA)
+   - [... 29 autres tables mod_*]
+
+5) IA & ANALYTICS (5 tables)
+   - ai_tasks (org_id, task_type, status, result)
+   - ai_prefs (org_id, model, temperature, settings)
+   - ai_logs (org_id, prompt, response, validated)
+   - seo_reports (org_id, url, score, recommendations)
+   - blog_articles (org_id, title, content, status, seo_data)
+
+6) BILLING & PRICING (3 tables)
+   - pricing_plans (plan_code, name, price_monthly, features)
+   - billing_links (org_id, stripe_customer_id, status)
+   - features_flags (org_id, flag_key, enabled)
+
+7) RGPD & COMPLIANCE (2 tables)
+   - rgpd_requests (org_id, user_id, request_type, status)
+   - user_consents (user_id, consent_type, is_consented)
+
+INDEXES CRITIQUES:
+- idx_org_members_user_id ON org_members(user_id)
+- idx_org_members_org_id ON org_members(org_id)
+- idx_clients_org_id ON clients(org_id)
+- idx_documents_org_id ON documents(org_id)
+- idx_invoices_org_id_status ON invoices(org_id, status)
+- idx_ai_calls_log_org_id_created ON ai_calls_log(org_id, created_at)
+
+FONCTIONS POSTGRESQL:
+
+1) fn_next_invoice_number(p_org_id UUID)
+   → Génère numéros factures séquentiels CMP-YYYY-00001
+
+2) fn_rgpd_export(p_org_id UUID, p_user_id UUID)
+   → Exporte toutes les données d'un utilisateur (JSON)
+
+3) fn_check_quota()
+   → Vérifie les quotas avant insert (clients, documents, products)
+
+4) fn_audit_log()
+   → Trigger automatique sur mutations critiques
+
+5) get_org_active_modules(p_org_id UUID)
+   → RPC pour récupérer modules actifs d'une org
+
+TRIGGERS:
+
+- trg_documents_invoice_number: Auto-génération numéro facture
+- trg_documents_number_guard: Empêche modification numéro facture
+- trg_documents_notify: Envoi notifications sur changement statut
+- trg_quota_*: Vérification quotas sur insert
+- trg_*_audit: Audit trail automatique
+- trg_*_updated_at: Mise à jour timestamp updated_at
+
+ROW LEVEL SECURITY (RLS):
+
+ÉTAT ACTUEL: ⚠️ DÉSACTIVÉ SUR 68 TABLES (MODE DÉVELOPPEMENT)
+
+POLITIQUES À IMPLÉMENTER (PRODUCTION):
+
+1) organisations:
+   - SELECT: Membre de l'org OU owner
+   - UPDATE: Role owner OU admin
+
+2) org_members:
+   - SELECT: Membre de l'org
+   - INSERT/UPDATE/DELETE: Role owner OU admin
+
+3) clients, products, documents:
+   - SELECT: Membre de l'org
+   - INSERT/UPDATE: Role ≥ staff
+   - DELETE: Role ≥ manager
+
+4) invoices:
+   - SELECT: Membre de l'org
+   - INSERT/UPDATE: Role ≥ staff
+   - DELETE: Interdit (soft delete only)
+
+5) ai_calls_log, audit_trail:
+   - SELECT: Role ≥ admin
+   - INSERT: Système uniquement
+   - UPDATE/DELETE: Interdit
+
+MIGRATIONS:
+
+Fichiers de migration (ordre chronologique):
+- 0001_init_core.sql: Tables core (orgs, users, products, clients)
+- 0002_rls_policies.sql: Politiques RLS (DÉSACTIVÉES actuellement)
+- 0003_functions_triggers.sql: Fonctions et triggers
+- 0004_seed_core.sql: Seed modules freemium
+- 0008_create_organisations.sql: Tables organisations complètes
+- 0010_oasis_v2025_10_ia_seo.sql: Tables IA et SEO
+- 0011_oasis_v2025_10_modules_update.sql: Pricing plans
+- 0014_missing_tables.sql: Tables manquantes (invoices, org_modules)
+- 0015_oasis_pricing_2026_migration.sql: Pricing 2026
+- 20251017040000_modules_extra.sql: 41 tables mod_*
+- 2026_01_oasis_universe_patch.sql: Patch final v2026.1
+
+2.4. SERVICES IA
+-----------------
+
+SERVICE IA LOCAL (CPU-ONLY):
+
+ARCHITECTURE:
+- Framework: FastAPI (Python 3.11+)
+- LLM Engine: llama.cpp avec bindings Python
+- Modèles: GGUF quantized (Q4_K_M recommended)
+- Embeddings: sentence-transformers/all-MiniLM-L6-v2
+- Vector Store: FAISS (indexation CPU)
+- Port: 8085
+- Mode: CPU-only strict (N_GPU_LAYERS=0)
+
+ENDPOINTS API:
+
+1) /api/health
+   → Status: ok, version, mode (mock/real)
+
+2) /api/generate
+   POST {prompt, system, max_tokens, temperature}
+   → {completion: "..."}
+
+3) /api/summarize
+   POST {text, style: "bullet"|"paragraph", max_tokens}
+   → {summary: "..."}
+
+4) /api/classify
+   POST {text, labels: ["cat1", "cat2"]}
+   → {classification: "cat1", confidence: 0.85}
+
+5) /api/extract
+   POST {text, fields: ["client_name", "amount", "date"]}
+   → {json: {...}}
+
+6) /api/rag/ingest
+   POST {doc_id, content}
+   → {status: "ok", chunks: 5}
+
+7) /api/rag/query
+   POST {question, k: 5}
+   → {answer: "...", matches: [{text, score}]}
+
+8) /api/license/modules
+   → {modules: ["ai_copilot", ...]}
+
+9) /api/license/status
+   POST {company_id}
+   → {status: {valid, expires, features}}
+
+10) /api/watchdog/health
+    → {ok: true}
+
+11) /api/watchdog/report
+    → {report: {...}}
+
+12) /api/watchdog/diagnose
+    POST {note}
+    → {report: {status, recommendations, alerts}}
+
+13 AGENTS IA AUTONOMES:
+
+1) AI COPILOT
+   - Assistance temps réel
+   - Génération de contenu
+   - Suggestions contextuelles
+   - Table: mod_ai_copilot
+
+2) AI WATCHDOG
+   - Surveillance système
+   - Détection anomalies
+   - Rapports automatiques
+   - Recommandations actions
+
+3) INSIGHT ENGINE
+   - Analyse tendances
+   - Prédictions business
+   - KPIs intelligents
+   - Alertes proactives
+
+4) CLIENT RETENTION
+   - Scoring risque churn
+   - Recommandations actions
+   - Segmentation intelligente
+   - Timing optimal contact
+
+5) LEGAL GUARDIAN
+   - Conformité RGPD
+   - Vérification CGU/TVA
+   - Validation contrats
+   - Score compliance
+
+6) ANOMALY DETECTOR
+   - Détection fraudes
+   - Transactions suspectes
+   - Patterns anormaux
+   - Alertes temps réel
+
+7) DEMAND FORECAST
+   - Prévisions ventes
+   - Optimisation stock
+   - Saisonnalité
+   - Recommandations achats
+
+8) OCR INVOICES
+   - Extraction données factures
+   - Validation automatique
+   - Import comptable
+   - Matching fournisseurs
+
+9) SUPPORT BOT
+   - Réponses automatiques
+   - Base de connaissances
+   - Escalade intelligente
+   - Satisfaction tracking
+
+10) RECOMMENDATIONS
+    - Produits complémentaires
+    - Up-sell / Cross-sell
+    - Personnalisation offres
+    - Timing optimal
+
+11) CONTENT GENERATOR
+    - Articles blog SEO
+    - Descriptions produits
+    - Posts réseaux sociaux
+    - Newsletters
+
+12) BILLING GUARDIAN
+    - Suivi factures impayées
+    - Relances automatiques
+    - Prédiction cash flow
+    - Alertes retards
+
+13) AUTOPILOT V2
+    - Orchestration agents
+    - Workflows automatisés
+    - Décisions autonomes
+    - Memory Engine
+
+CONFIGURATION IA:
+
+Fichier: ai_service/config.yaml
+
+```yaml
+model_path: "models/model.gguf"
+ctx_tokens: 4096
+temperature: 0.7
+top_p: 0.95
+top_k: 40
+repeat_penalty: 1.1
+max_tokens: 512
+threads_env: "OASIS_AI_THREADS"
+
+# RAG
+embed_model: "sentence-transformers/all-MiniLM-L6-v2"
+faiss_index_path: "data/faiss.index"
+chunk_size: 800
+chunk_overlap: 120
+```
+
+MODÈLES RECOMMANDÉS:
+
+- Mistral-7B-Instruct-v0.2 Q4_K_M (4.4 GB)
+- Phi-3-Mini-4K-Instruct Q4_K_M (2.3 GB)
+- TinyLlama-1.1B-Chat Q4_K_M (669 MB)
+
+QUOTAS IA PAR PLAN:
+
+- Core: 1,000 tokens/mois
+- Starter: 10,000 tokens/mois
+- Business: 100,000 tokens/mois
+- Pro: 500,000 tokens/mois
+- Corporate: 2,000,000 tokens/mois
+- Dedicated: Illimité
+
+COÛT TOKENS SUPPLÉMENTAIRES:
+- 1,000 tokens = 1.20€ TTC (1€ HT)
+
+2.5. API ET INTÉGRATIONS
+-------------------------
+
+EDGE FUNCTIONS (Deno Runtime):
+
+Déployées sur Supabase, accessibles via /functions/v1/
+
+1) list_modules
+   GET → Liste des modules disponibles
+
+2) cart_pricing
+   POST {items: ["mod1", "mod2"]}
+   → {count: 2, total_eur: 20}
+
+3) marketplace_activate
+   POST {org_id, module_code}
+   → Active module + toggle feature flags
+
+4) checkout_modules
+   POST {items, org_id}
+   → Calcul prix + activation modules
+
+5) checkout_modules_v2
+   POST {items, org_id}
+   → Version améliorée avec validation
+
+6) create_checkout_session
+   POST {org_id, moduleCode, successUrl, cancelUrl}
+   → Stripe checkout session (simulation si pas de clés)
+
+7) get_user_org
+   POST {userId}
+   → {orgId, role} (bypass RLS avec service_role)
+
+8) ai_core
+   POST → Proxy vers service IA local
+
+9) issue_license
+   POST → Génération licence IA
+
+10) watchdog_report
+    POST → Rapport Watchdog
+
+11) export_user_data
+    POST {user_id} → Export RGPD (JSON)
+
+12) delete_user_data
+    POST {user_id} → Suppression RGPD
+
+13) support_ticket
+    POST {subject, message} → Création ticket
+
+WEBHOOKS STRIPE:
+
+Endpoint: /functions/v1/stripe_webhook
+Events:
+- checkout.session.completed → Active module
+- customer.subscription.updated → Met à jour plan
+- invoice.paid → Log paiement
+- invoice.payment_failed → Alerte + suspension
+
+INTÉGRATIONS EXTERNES:
+
+1) WOOCOMMERCE SYNC (mod_woo_sync)
+   - Synchronisation produits bidirectionnelle
+   - Import commandes automatique
+   - Update stock temps réel
+
+2) SHOPIFY SYNC (mod_shopify_sync)
+   - Webhook produits/commandes
+   - Inventaire synchronisé
+   - Webhooks Shopify App
+
+3) GOOGLE DRIVE EXPORT
+   - Export documents vers Drive
+   - OAuth2 flow
+   - Sélection dossier destination
+
+4) DROPBOX EXPORT
+   - Export documents vers Dropbox
+   - OAuth2 flow
+   - Upload asynchrone
+
+5) ONEDRIVE EXPORT
+   - Export documents vers OneDrive
+   - Microsoft OAuth2
+   - Graph API
+
+SMTP CONFIGURATION:
+
+Pour emails (relances, notifications):
+- SMTP_HOST: smtp.example.com
+- SMTP_PORT: 587
+- SMTP_SECURE: false (STARTTLS)
+- SMTP_USER: noreply@oasis.com
+- SMTP_PASSWORD: <secret>
+- SMTP_FROM: "Oasis SaaS <noreply@oasis.com>"
+
+Templates emails:
+- email_templates/invoice_reminder.html
+- email_templates/welcome.html
+- email_templates/password_reset.html
+
+═══════════════════════════════════════════════════════════════════════════════
+3. MODULES FONCTIONNELS
+═══════════════════════════════════════════════════════════════════════════════
+
+TOTAL: 49 MODULES DISPONIBLES
+
+3.1. MODULES CORE (5 MODULES - GRATUITS)
+-----------------------------------------
+
+1) org_identity
+   - Identité visuelle organisation
+   - Logo, couleurs, branding
+   - Informations légales (SIRET, TVA)
+   - Quotas et limites
+
+2) catalog_basic
+   - Catalogue produits/services
+   - Variantes simples
+   - Prix TTC/HT
+   - Stock basique
+
+3) clients_basic
+   - Gestion clients B2B/B2C
+   - Tags et notes
+   - Historique interactions
+   - Export CSV
+
+4) ai_copilot_basic
+   - Assistance IA temps réel
+   - Suggestions contextuelles
+   - Mode brouillon (100 actions/mois)
+   - Génération textes courts
+
+5) dashboard_basic
+   - Vue d'ensemble activité
+   - KPIs essentiels
+   - Graphiques basiques
+   - Raccourcis actions
+
+3.2. MODULES BUSINESS (44 MODULES PAYANTS)
+-------------------------------------------
+
+COMMERCE & VENTE (6 modules):
+
+1) pos (Point de Vente)
+   - Caisse enregistreuse tactile
+   - Tickets de caisse
+   - Modes de paiement multiples
+   - Gestion tiroir-caisse
+   - Prix: 10€/mois
+
+2) invoicing (Facturation)
+   - Génération factures
+   - Numérotation légale CMP-YYYY-00001
+   - PDF personnalisables
+   - Envoi email automatique
+   - Prix: 10€/mois
+
+3) quotations (Devis)
+   - Création devis
+   - Conversion devis → facture
+   - Modèles personnalisables
+   - Suivi validations
+   - Prix: 10€/mois
+
+4) payments (Paiements)
+   - Enregistrement paiements
+   - Lettrage automatique
+   - Rapprochement bancaire
+   - Exports comptables
+   - Prix: 10€/mois
+
+5) subscriptions (Abonnements)
+   - Gestion abonnements récurrents
+   - Facturation automatique
+   - Reconduction tacite
+   - Proration
+   - Prix: 10€/mois
+
+6) catalog (Catalogue avancé)
+   - Produits illimités
+   - Catégories multi-niveaux
+   - Variantes complexes
+   - Images multiples
+   - Prix: 10€/mois
+
+STOCK & LOGISTIQUE (6 modules):
+
+7) inventory (Inventaire)
+   - Suivi stock temps réel
+   - Mouvements entrée/sortie
+   - Alertes stock bas
+   - Valorisation FIFO/LIFO
+   - Prix: 10€/mois
+
+8) warehouses (Entrepôts)
+   - Gestion multi-entrepôts
+   - Transferts inter-sites
+   - Emplacements de stockage
+   - Inventaires physiques
+   - Prix: 10€/mois
+
+9) purchase_orders (Bons d'achat)
+   - Bons de commande fournisseurs
+   - Réception marchandises
+   - Rapprochement factures
+   - Historique achats
+   - Prix: 10€/mois
+
+10) suppliers (Fournisseurs)
+    - Annuaire fournisseurs
+    - Conditions commerciales
+    - Historique commandes
+    - Évaluations
+    - Prix: 10€/mois
+
+11) shipping (Expéditions)
+    - Bons de livraison
+    - Suivi transporteurs
+    - Tracking colis
+    - Intégrations Colissimo/Chronopost
+    - Prix: 10€/mois
+
+12) barcodes (Codes-barres)
+    - Génération codes-barres EAN-13
+    - Scanner mobile
+    - Impression étiquettes
+    - Import/export
+    - Prix: 10€/mois
+
+FINANCE & COMPTABILITÉ (6 modules):
+
+13) accounting (Comptabilité)
+    - Plan comptable FR
+    - Écritures comptables
+    - Grand livre
+    - Balance générale
+    - Prix: 10€/mois
+
+14) expenses (Dépenses)
+    - Notes de frais
+    - OCR tickets/factures
+    - Validation workflow
+    - Export comptable
+    - Prix: 10€/mois
+
+15) banking (Banque)
+    - Rapprochement bancaire
+    - Import OFX/CSV
+    - Lettrage automatique
+    - Prévisions trésorerie
+    - Prix: 10€/mois
+
+16) vat (TVA)
+    - Calcul TVA collectée/déductible
+    - Déclarations CA3/CA12
+    - Reverse charge
+    - Territorialité TVA
+    - Prix: 10€/mois
+
+17) fec_export (Export FEC)
+    - Export fichier FEC légal
+    - Validation DGFiP
+    - Archive immuable
+    - Envoi direct expert-comptable
+    - Prix: 10€/mois
+
+18) payroll_basic (Paie basique)
+    - Fiches de paie simples
+    - Charges sociales
+    - Export URSSAF
+    - DSN (Déclaration Sociale Nominative)
+    - Prix: 10€/mois
+
+RESTAURATION & HÔTELLERIE (6 modules):
+
+19) menu (Menu restaurant)
+    - Carte et menus
+    - Catégories et plats
+    - Allergènes
+    - Prix multi-formats
+    - Prix: 10€/mois
+
+20) tables (Service en salle)
+    - Plan de salle
+    - Affectation tables
+    - États tables (libre/occupé)
+    - Fusion/division tables
+    - Prix: 10€/mois
+
+21) reservations (Réservations)
+    - Système de réservation
+    - Planning temps réel
+    - Confirmations email/SMS
+    - No-show tracking
+    - Prix: 10€/mois
+
+22) kds (Kitchen Display)
+    - Écran cuisine
+    - Préparation commandes
+    - Temps de préparation
+    - Alertes retards
+    - Prix: 10€/mois
+
+23) delivery (Livraison)
+    - Gestion livraisons
+    - Zones de livraison
+    - Calcul frais de port
+    - Tracking livreurs
+    - Prix: 10€/mois
+
+24) allergens (Allergènes)
+    - Gestion 14 allergènes EU
+    - Étiquetage automatique
+    - Conformité INCO
+    - Impression fiches
+    - Prix: 10€/mois
+
+INTELLIGENCE ARTIFICIELLE (6 modules):
+
+25) ai_copilot (Copilot IA complet)
+    - Assistance IA illimitée
+    - Génération contenu
+    - Résumés automatiques
+    - Suggestions contextuelles
+    - Prix: 10€/mois
+
+26) demand_forecast (Prévisions)
+    - Prévisions ventes
+    - ML saisonnalité
+    - Optimisation stock
+    - Recommandations achats
+    - Prix: 10€/mois
+
+27) anomaly_detection (Détection anomalies)
+    - Détection fraudes
+    - Transactions suspectes
+    - ML patterns
+    - Alertes temps réel
+    - Prix: 10€/mois
+
+28) ocr_invoices (OCR Factures)
+    - Scan factures fournisseurs
+    - Extraction automatique
+    - Validation données
+    - Import comptable
+    - Prix: 10€/mois
+
+29) support_bot (Bot Support)
+    - Chatbot IA
+    - Base de connaissances
+    - Réponses automatiques
+    - Escalade humain si besoin
+    - Prix: 10€/mois
+
+30) recommendations (Recommandations)
+    - Produits complémentaires
+    - Up-sell / Cross-sell
+    - Personnalisation IA
+    - A/B testing
+    - Prix: 10€/mois
+
+E-COMMERCE (6 modules):
+
+31) woo_sync (WooCommerce)
+    - Sync bidirectionnelle
+    - Produits et stock
+    - Import commandes
+    - Webhook temps réel
+    - Prix: 10€/mois
+
+32) shopify_sync (Shopify)
+    - Sync bidirectionnelle
+    - Inventaire temps réel
+    - Orders webhook
+    - Multi-boutiques
+    - Prix: 10€/mois
+
+33) marketplace_hub (Hub Marketplaces)
+    - Amazon, eBay, Cdiscount
+    - Gestion multi-canaux
+    - Stock centralisé
+    - Commandes unifiées
+    - Prix: 10€/mois
+
+34) price_rules (Règles tarifaires)
+    - Prix dynamiques
+    - Promotions automatiques
+    - Remises groupées
+    - Happy hours
+    - Prix: 10€/mois
+
+35) feeds (Flux produits)
+    - Google Shopping
+    - Facebook Catalog
+    - Formats XML/CSV
+    - Refresh automatique
+    - Prix: 10€/mois
+
+36) webhooks (Webhooks avancés)
+    - Événements custom
+    - Retry automatique
+    - Signature HMAC
+    - Logs détaillés
+    - Prix: 10€/mois
+
+ADMINISTRATION & SÉCURITÉ (4 modules):
+
+37) admin_hub (Hub Admin)
+    - Tableau de bord admin
+    - Gestion multi-orgs
+    - Analytics globales
+    - Configuration système
+    - Prix: 10€/mois
+
+38) access_auditor (Audit Accès)
+    - Logs connexions
+    - Tentatives échouées
+    - Détection intrusions
+    - Rapports conformité
+    - Prix: 10€/mois
+
+39) dpo_suite (Suite DPO)
+    - Registre traitements
+    - Analyse d'impact (PIA)
+    - Gestion consentements
+    - Workflow RGPD
+    - Prix: 10€/mois
+
+40) privacy_requests (Demandes RGPD)
+    - Formulaires auto
+    - Workflow validation
+    - Export données
+    - Suppression conforme
+    - Prix: 10€/mois
+
+RESSOURCES HUMAINES (2 modules):
+
+41) hr_directory (Annuaire RH)
+    - Fiches employés
+    - Organigramme
+    - Congés et absences
+    - Documents RH
+    - Prix: 10€/mois
+
+42) rh_planning (Planning RH)
+    - Planning équipes
+    - Gestion horaires
+    - Badgeuse virtuelle
+    - Export pointages
+    - Prix: 10€/mois
+
+MODULES COMPLÉMENTAIRES (2 modules):
+
+43) exports (Exports avancés)
+    - Exports personnalisables
+    - Google Drive / Dropbox / OneDrive
+    - Planification automatique
+    - Formats multiples (CSV, Excel, PDF)
+    - Prix: 10€/mois
+
+44) analytics_advanced (Analytics avancés)
+    - Dashboards personnalisés
+    - Rapports programmables
+    - Business Intelligence
+    - Data warehouse
+    - Prix: 10€/mois
+
+3.3. MODULES IA SKILLS (2 MODULES)
+-----------------------------------
+
+45) ia_generic_rag (RAG Générique)
+    - Retrieval Augmented Generation
+    - Base de connaissances vectorielle
+    - Recherche sémantique
+    - Réponses contextuelles
+    - Prix: 5€/mois
+
+46) ia_generic_summarize (Résumé Générique)
+    - Résumés automatiques
+    - Bullet points / Paragraphes
+    - Multi-langues (FR/EN/ES)
+    - Extraction key points
+    - Prix: 5€/mois
+
+3.4. MODULES VERTICAUX (3 PACKS)
+---------------------------------
+
+47) vertical_resto (Pack Resto)
+    - Inclut: menu, tables, reservations, kds, delivery, allergens
+    - Solution complète restauration
+    - Interface adaptée
+    - Formation incluse
+    - Prix: 50€/mois (au lieu de 60€)
+
+48) vertical_auto (Pack Automobile)
+    - Inclut: catalog, inventory, clients, invoicing, appointments
+    - Gestion garage/concession
+    - Fiches véhicules
+    - Suivi interventions
+    - Prix: 50€/mois
+
+49) vertical_ecom (Pack E-commerce)
+    - Inclut: catalog, inventory, woo_sync, shopify_sync, shipping
+    - Solution e-commerce complète
+    - Multi-canaux
+    - Stock centralisé
+    - Prix: 50€/mois
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ce document contient 10 sections complètes. Voulez-vous que je continue avec les sections 4 à 10 (Authentification, Tarifs, IA détaillée, Interfaces, Sécurité, Déploiement, Roadmap) ?
