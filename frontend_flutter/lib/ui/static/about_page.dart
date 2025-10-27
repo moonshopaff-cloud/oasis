@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oasis/i18n/simple_i18n.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -66,6 +67,22 @@ class AboutPage extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 32),
+              Center(
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.download_outlined),
+                  label: Text(
+                    context.t('about.download_mobile', 'Download the mobile app'),
+                  ),
+                  onPressed: () async {
+                    final uri = Uri.parse(
+                        'https://github.com/oasis-universe/oasis/releases');
+                    if (await canLaunchUrl(uri)) {
+                      await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
               _SectionTitle(
                 icon: Icons.star_outline,
                 title: context.t('about.values', 'Nos valeurs'),

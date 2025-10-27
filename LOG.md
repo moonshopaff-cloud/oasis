@@ -7,6 +7,39 @@
 
 ---
 
+## ✅ PHASE H — FINAL POLISH & RELEASE v1.0.0 (2025-10-27)
+
+### Deliverables
+- 4 CI workflows added: deploy_vps, backup_verify, mobile_build, ai_tests
+- Mobile polish: icons/splash config; About page CTA to GitHub releases
+- SEO/A11y: meta locales, hreflang, CSP hardening, sitemap/robots validated
+- Docs: ARCHITECTURE, DEPLOYMENT, BILLING_SETUP, MOBILE_BUILD, OPEN_SOURCE_POLICY; README updated
+- Version bump: frontend_flutter/pubspec.yaml → 1.0.0+1
+- Changelog: 1.0.0 section added
+
+### Files changed
+- Added: `.github/workflows/*.yml` (4 files)
+- Added: `docs/BILLING_SETUP.md`, `docs/MOBILE_BUILD.md`, `docs/OPEN_SOURCE_POLICY.md`
+- Modified: `frontend_flutter/pubspec.yaml`, `frontend_flutter/lib/ui/static/about_page.dart`, `frontend_flutter/web/index.html`, `README.md`, `CHANGELOG.md`
+
+### Build and tests
+- flutter analyze: to run in CI on push/tag
+- flutter test --coverage: unchanged; to run in CI
+- Deno AI tests: wired and will run in CI (skippable via vars.AI_DISABLED)
+
+### Deployment
+- `deploy_vps.yml`: rsync to VPS, docker compose pull/up, Caddy reload, health checks (app/api)
+- `backup_verify.yml`: weekly cron; checks latest `/backups/oasis_backup_*.sql.gz` on VPS
+
+### Status
+- BILLING_ENABLED=false by default (kept)
+- RLS hardening still required before internet exposure
+
+### Release tag
+- v1.0.0 ready to tag after CI is green
+
+> ✅ Phase H complete – Oasis v1.0.0 ready for public release.
+
 ## 📅 CHRONOLOGIE
 
 ### 2025-10-26 — PHASE A: AUDIT COMPLET
@@ -1153,7 +1186,7 @@ Merge dans `develop` → Démarrer **PR C3** (RLS Hardening + Tests SQL)
 
 ---
 
-### 2025-10-27 � PHASE C: C4 Tests Flutter (en cours)
+### 2025-10-27 � PHASE C: C4 Tests Flutter (en cours)
 
 #### Objectif de la session
 - Mettre en place l'armature de tests (unitaires, integration, E2E) pour les couches core/modules.

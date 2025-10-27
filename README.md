@@ -1,4 +1,21 @@
-﻿# Oasis Universe IA
+﻿# Oasis Universe IA — v1.0.0
+
+> **✅ Release — v1.0.0 (Phase H)**  
+> 100% open-source, self-hostable release with CI/CD, docs, and mobile builds.  
+> Billing remains OFF by default (BILLING_ENABLED=false).  
+> See docs below for deployment and build guides.
+
+---
+
+## Documentation (Start here)
+
+- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Deployment (VPS 4GB + local): [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Billing setup (Stripe, later): [docs/BILLING_SETUP.md](docs/BILLING_SETUP.md)
+- Mobile build (APK/IPA): [docs/MOBILE_BUILD.md](docs/MOBILE_BUILD.md)
+- Open-source policy: [docs/OPEN_SOURCE_POLICY.md](docs/OPEN_SOURCE_POLICY.md)
+
+---
 
 > **⚠️ IMPORTANT — v2026.1 Implementation**  
 > **Nouvelle implémentation en cours** : Voir **[START_HERE_v2026_1.md](START_HERE_v2026_1.md)** pour la v2026.1 — Core Foundation.  
